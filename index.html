@@ -15,7 +15,7 @@ nav a{text-decoration:none;margin-left:22px;font-size:15px}nav a:first-child{mar
 .intro{position:relative;width:100%;padding:140px 4vw 36px;background:linear-gradient(transparent,#000000e6 55%)}
 .intro img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #d9381e;margin-bottom:16px}
 .intro p{color:#e3e5ec;font-size:19px;margin-top:10px}
-.collab{margin:16px 2vw 0;padding:24px 4vw;border-radius:16px;background:#fff;color:#111}.collab ul{list-style:none;padding:16px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}.collab img{display:block;height:64px;max-width:200px;object-fit:contain}
+.collab{margin:16px 2vw 0;padding:24px 4vw;border-radius:16px;background:#fff;color:#111}.collab ul{list-style:none;padding:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 16px;align-items:center;justify-items:center}.collab li{display:flex;align-items:center;justify-content:center;min-height:60px}.collab img{display:block;height:56px;width:auto;max-width:175px;object-fit:contain}
 section{max-width:1280px;margin:0 auto;padding:96px 5vw 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 20px}
 @media(min-width:900px){#g{grid-template-columns:repeat(6,1fr)}#g figure{grid-column:span 2}#g figure:nth-child(-n+2){grid-column:span 3}}
@@ -34,7 +34,7 @@ dl{display:grid;grid-template-columns:110px 1fr}dt,dd{border-top:1px solid #ddd;
 footer{background:#d9381e;color:#111}footer p{color:#111}footer h2{font-size:clamp(44px,8vw,104px);margin-bottom:12px}
 .mail{display:inline-block;margin:28px 0 48px;font:800 clamp(20px,4.2vw,52px)/1.2 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:2px solid #111;padding-top:20px;font-weight:600}
-.collab .more{justify-content:flex-start;gap:12px 32px;border-top:1px solid #ddd;margin-top:20px;font-weight:600}.collab .more img{height:64px}
+.collab .more{border-top:1px solid #ddd;margin-top:20px;padding-top:20px;font-weight:600}.collab .more img{height:56px}
 .intro,.intro h1,.intro p{color:#fff}.intro img{border-color:#fff}.collab{margin:0 5vw;padding:32px 0;border-radius:0;border-bottom:1px solid #ddd}footer{background:#111;color:#fff}footer p{color:#bbb}.meta{border-color:#444}
 body{background:#1d1a18;color:#f3eee8}nav{background:#1d1a18eb}p,footer p{color:#b8afa6}h1,h2,h3,.ab .big{color:#f3eee8}.intro p{color:#fff}
 .shot{background:#2a2623}td,dt,dd{border-color:#3d3733}td:first-child,dt,nav a:hover{color:#ff7a45}.collab{margin:16px 2vw 0;padding:28px 4vw;border:0;border-radius:16px;background:#f3eee8;color:#1d1a18}.collab h3{color:#1d1a18}
@@ -60,7 +60,7 @@ nav a{margin-left:0;font-size:13px}
 .intro img{width:72px;height:72px}
 .intro p{font-size:16px}
 .collab{margin:12px 3vw 0;padding:20px 5vw}
-.collab ul{gap:14px 18px}
+.collab ul{gap:16px 12px;grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
 .collab img,.collab .more img{height:40px;max-width:128px}
 section{padding:56px 5vw 0}
 .grid{gap:28px 12px}
