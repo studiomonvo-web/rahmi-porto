@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rahmi Vina Shafira, game developer and 2D/3D artist</title>
+<title>Rahmi Vina Shafira — Unity Gameplay Programmer</title><meta name="description" content="Unity gameplay programmer in Bandung, Indonesia. Combat systems, boss AI, VR, and shipped games. Currently building PRAHARA."><meta property="og:title" content="Rahmi Vina Shafira — Unity Gameplay Programmer"><meta property="og:description" content="Combat systems, boss AI and VR. Creator of PRAHARA, a 3D action RPG."><meta property="og:image" content="https://rahmi.my.id/media/prahara.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#1d1a18">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
@@ -11,7 +11,6 @@ h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.02em;margin-bottom:28px}h3{fo
 nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 5vw;background:#ffffffe6;backdrop-filter:blur(14px);font-weight:600}
 nav a{text-decoration:none;margin-left:22px;font-size:15px}nav a:first-child{margin:0}nav a:hover{color:#d9381e}
 .hero{position:relative;margin:0 2vw;min-height:min(82vh,760px);border-radius:24px;overflow:hidden;display:flex;align-items:flex-end}
-.reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .intro{position:relative;width:100%;padding:140px 4vw 36px;background:linear-gradient(transparent,#000000e6 55%)}
 .intro img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #d9381e;margin-bottom:16px}
 .intro p{color:#e3e5ec;font-size:19px;margin-top:10px}
@@ -101,43 +100,95 @@ nav.scrolled{box-shadow:0 6px 24px #0007}
 .upicollab h3{color:#1d1a18;margin-bottom:8px}
 .upicollab p{color:#4a4239;max-width:70ch}
 @media(max-width:640px){.upicollab{flex-direction:column;align-items:flex-start;gap:16px;margin:12px 3vw 0;padding:22px 5vw}.upicollab img{height:72px}}
+/* 2026 case-study layout */
+.kicker{font:600 12px/1.4 Figtree,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ff7a45;margin-bottom:10px}
+.hero.prahara{display:block;min-height:0;padding:0;background:#0f0b09}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero.prahara::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0b0af2 0%,#0d0b0ac9 46%,#0d0b0a66 100%),linear-gradient(0deg,#0d0b0a 2%,#0d0b0a00 46%)}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:clamp(28px,4vw,64px);align-items:end;padding:clamp(90px,13vh,150px) 4vw 48px;min-height:min(86vh,800px)}
+.prahara .intro{padding:0;background:none;width:auto}
+.prahara .intro img{width:58px;height:58px;border:2px solid #ff7a45;margin:0 0 16px}
+.prahara h1{font-size:clamp(40px,5.6vw,82px);letter-spacing:-.035em;max-width:13ch}
+.prahara .lede{font-size:clamp(17px,1.45vw,21px);line-height:1.5;color:#e6ddd5;max-width:48ch;margin-top:16px}
+.prahara .lede b{color:#fff}
+.prahara .where{font-size:14px;color:#c2b7ad;margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.rbtn.ghost{background:transparent;border:1px solid #ffffff59;color:#f3eee8}
+.rbtn.ghost:hover{border-color:#ff7a45;color:#ff7a45}
+.flag{background:#171210d9;border:1px solid #ffffff1f;border-radius:20px;padding:24px;backdrop-filter:blur(14px);animation:fadeUp .7s .25s ease both}
+.flag .tag{display:inline-block;font:600 11px/1 Figtree;letter-spacing:.14em;text-transform:uppercase;color:#1d1a18;background:#ff7a45;padding:7px 10px;border-radius:999px}
+.flag .word{font:800 clamp(40px,4.6vw,66px)/.95 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.01em;color:#fff;margin:14px 0 6px}
+.flag .sub{font-size:14px;color:#c2b7ad}
+.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:16px 0 0}
+.chips li{font:600 12px/1 Figtree;color:#e6ddd5;border:1px solid #ffffff26;border-radius:999px;padding:7px 10px}
+.flag .rbtn{margin-top:18px;font-size:14px;padding:9px 16px}
+.section-lede{font-size:19px;color:#c9bfb5;max-width:68ch;margin:-10px 0 8px}
+.case{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);padding:56px 0 8px;border-top:1px solid #3d3733;margin-top:36px;scroll-margin-top:104px}
+.case-head{position:sticky;top:96px;align-self:start}
+.case-head h3{font-size:clamp(34px,4.2vw,58px);letter-spacing:-.02em;margin:2px 0 10px}
+.case-sub{font-size:18px;line-height:1.45;color:#d8cec4;max-width:32ch}
+.facts{display:block;margin-top:22px}
+.facts div{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:10px 0;border-top:1px solid #3d3733}
+.facts dt{border:0;padding:0;color:#ff7a45;font-size:13px;font-weight:600}
+.facts dd{border:0;padding:0;font-size:14px;line-height:1.4;color:#cfc4ba}
+.case-media{margin:0}
+.case-media video,.case-media img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#2a2623}
+.case-media figcaption{padding-top:10px;font-size:13px;color:#9d938a}
+.prose h4{font:700 12px/1.4 Figtree;letter-spacing:.14em;text-transform:uppercase;color:#ff7a45;margin:26px 0 7px}
+.prose p{max-width:72ch}
+.prose ul{margin:6px 0 0 18px;color:#b8afa6;max-width:72ch}
+.prose li{margin:5px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-weight:600}
+.links a{color:#ff7a45;text-decoration:none;border-bottom:1px solid #ff7a4559;padding-bottom:1px}
+.also{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 28px;padding:0;margin-top:8px}
+.also li{border-top:1px solid #3d3733;padding-top:16px}
+.also b{display:block;color:#f3eee8;font-size:18px;margin-bottom:3px}
+.also span{color:#b8afa6;font-size:15px;line-height:1.5}
+footer .kicker{color:#1d1a18;opacity:.75}
+@media(max-width:860px){
+.hero-inner{grid-template-columns:1fr;align-items:start;padding:76px 5vw 30px;min-height:0}
+.hero.prahara::after{background:linear-gradient(0deg,#0d0b0a 6%,#0d0b0a80 60%,#0d0b0a33 100%)}
+.prahara h1{max-width:none}
+.flag{padding:20px}
+.case{grid-template-columns:1fr;gap:22px;padding-top:40px}
+.case-head{position:static}
+.case-sub{max-width:52ch}
+}
+@media(max-width:640px){
+nav>div{width:100%;justify-content:flex-start;gap:4px 12px}
+.prahara h1{font-size:clamp(32px,9.8vw,44px);line-height:1.02}
+.hero-inner{padding:56px 5vw 26px}
+}
 </style></head><body>
-<nav><a href="#top">Rahmi Vina Shafira</a><div><a href="#work">Work</a><a href="#lectra">Lectra</a><a href="#avocado">Avocado</a><a href="#art">3D clips</a><a href="#art-2d">2D art</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a><a class="rbtn" href="media/Rahmi-Vina-Shafira-Resume.pdf" download>Resume ↓</a></div></nav>
-<div class="hero" id="top"><video class="reel" src="media/survival.mp4" poster="media/survival.jpg" autoplay muted loop playsinline></video><header class="intro"><img src="media/rahmi.jpg" alt="Rahmi Vina S"><div><h1>Rahmi Vina Shafira</h1><p>Game developer and 2D/3D artist in Indonesia (UTC+7). Unity, Unreal, Godot and Blender. Open to remote roles.</p><a class="rbtn" href="media/Rahmi-Vina-Shafira-Resume.pdf" download>Download résumé (PDF)</a></div></header></div>
-<div class="collab"><h3>Collaborations</h3><ul><li><img src="media/logo-unj.png" alt="Universitas Negeri Jakarta"></li><li><img src="media/logo-lpdp.png" alt="LPDP"></li><li><img src="media/logo-kemendikbud.png" alt="Kemendikbud"></li><li><img src="media/logo-kemendikdasmen.png" alt="Kemendikdasmen"></li><li><img src="media/logo-ais-bali.svg" alt="Australian Independent School Bali"></li></ul><ul class="more"><li><img src="media/logo-ugm.png" alt="Universitas Gadjah Mada"></li><li><img src="media/logo-itb.png" alt="Institut Teknologi Bandung"></li><li><img src="media/logo-upi.png" alt="Universitas Pendidikan Indonesia"></li><li><img src="media/logo-uny.png" alt="Universitas Negeri Yogyakarta"></li><li><img src="media/logo-unesa.png" alt="Universitas Negeri Surabaya"></li><li><img src="media/logo-uns.png" alt="Universitas Sebelas Maret"></li><li><img src="media/logo-itenas.png" alt="ITENAS Bandung"></li><li><img src="media/logo-ubaya.png" alt="Universitas Surabaya"></li><li><img src="media/logo-unipa.png" alt="Universitas Papua"></li></ul></div>
-<div class="upicollab"><img src="media/logo-upi.png" alt="Universitas Pendidikan Indonesia"><div><h3>Collaboration with Universitas Pendidikan Indonesia (UPI)</h3><p>Guest lecturer &amp; mentor — Unity, Unreal, C#, C++, optimization and VR workshops (2020–present). Home institution: S.Pd in Science Education (2020), and Captain Lungs 3D, my undergraduate thesis — an interactive 3D and WebAR learning app on the respiratory system.</p></div></div>
-<section id="work"><h2>Work</h2><div class="grid" id="g"></div><figure class="vrwork"><div class="shot vratio"><video src="media/vr-chemistry.mp4" poster="media/vr-chemistry.jpg" controls muted loop playsinline preload="metadata"></video></div><figcaption><h3>VR Chemistry Lab</h3><p>Virtual-reality chemistry laboratory experience — overview video.</p></figcaption></figure></section>
-<section id="lectra"><h2>Lectra</h2><p>A web app for teachers: type a lesson topic and get lesson material, 3D models with AR view and .glb download, a quiz, and a library of ready 3D objects. Built with React, TypeScript and Three.js.</p><video class="lv" src="media/lectra.mp4" poster="media/lectra.jpg" controls muted loop playsinline preload="metadata"></video></section>
-<section id="avocado"><h2>AvocadoDAO</h2><p>Avocado DAO is a Web3 gaming guild: play games, join quests and earn rewards. Preview below — click to open the live site.</p><a class="emb" href="https://avocadodao.io" target="_blank" rel="noopener" aria-label="Open AvocadoDAO (avocadodao.io)"><img src="media/avocado.jpg" alt="Preview of the AvocadoDAO homepage" loading="lazy"><span class="embbtn">Open avocadodao.io ↗</span></a></section>
-<section id="art"><h2>3D clips</h2><div class="grid tall" id="t"></div></section>
+<nav><a href="#top">Rahmi Vina Shafira</a><div><a href="#work">Work</a><a href="#art">3D animation</a><a href="#art-2d">2D art</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a><a class="rbtn" href="media/Rahmi-Vina-Shafira-Resume.pdf" download>Résumé ↓</a></div></nav>
+<div class="hero prahara" id="top"><img class="hero-bg" src="media/prahara.jpg" alt="" aria-hidden="true"><div class="hero-inner"><header class="intro"><img src="media/rahmi.jpg" alt="Portrait of Rahmi Vina Shafira"><h1>Rahmi Vina Shafira</h1><p class="lede">I build the systems that make action combat feel fair — input-buffered combos, parry timing, boss AI, and the tools that keep them tunable. Currently building <b>PRAHARA</b>, a 3D action RPG.</p><p class="where">Bandung, Indonesia (UTC+7) · Open to remote</p><div class="cta"><a class="rbtn" href="#prahara">PRAHARA case study ↓</a><a class="rbtn ghost" href="media/Rahmi-Vina-Shafira-Resume.pdf" download>Résumé (PDF)</a></div></header><aside class="flag"><span class="tag">Flagship · in development</span><p class="word">PRAHARA</p><p class="sub">3D action RPG · Unity / C#</p><ul class="chips"><li>Combo system</li><li>Parry &amp; i-frames</li><li>Boss behaviour trees</li><li>Combat feel</li></ul><a class="rbtn" href="#prahara">Read the case study ↓</a></aside></div></div>
+<section id="work"><p class="kicker">Selected work</p><h2>Case studies</h2><p class="section-lede">Three projects where I owned gameplay or the technical build — the problem, what I built, and what shipped.</p>
+<article class="case" id="prahara"><div class="case-head"><p class="kicker">01 · Unity / C# · In development</p><h3>PRAHARA</h3><p class="case-sub">A 3D action RPG built around readable, responsive melee combat.</p><dl class="facts"><div><dt>Role</dt><dd>Creator &amp; lead developer</dd></div><div><dt>Team</dt><dd>Small team — lead developer</dd></div><div><dt>Focus</dt><dd>Combat, boss AI, camera, tooling</dd></div><div><dt>Status</dt><dd>Playable combat slice, 2026</dd></div></dl></div><div class="case-main"><figure class="case-media"><img src="media/prahara-poster.jpg" alt="PRAHARA key art" loading="lazy"><figcaption>PRAHARA — 3D action RPG, in development. Key art.</figcaption></figure><div class="prose"><h4>The problem</h4><p>Action combat lives or dies in the details. A few frames of input delay, a missed cancel window, or a boss tell that reads badly turns a fight from fair to frustrating. PRAHARA is built around that constraint: the player's intent and the game's response have to stay in sync.</p><h4>What I built</h4><ul><li>A combo graph with input buffering and cancel rules, so attacks chain from queued input instead of frame-perfect mashing.</li><li>Timed parry with explicit active frames, invulnerability windows and punish timing — tuned as data, not hard-coded per enemy.</li><li>Boss encounters driven by behaviour trees, with reusable nodes for phases, telegraphs and attack selection.</li><li>Hitbox and ragdoll feedback plus a combat camera that keeps both fighters readable.</li></ul><h4>Result</h4><p>The combat slice is playable end to end — approach, combo, dodge, parry, punish — and is the core of my portfolio. PRAHARA is in active development.</p></div></div></article>
+<article class="case" id="alientag"><div class="case-head"><p class="kicker">02 · VR / Unity · Shipped</p><h3>Alien Tag</h3><p class="case-sub">A free multiplayer VR tag game with built-in mods and custom maps.</p><dl class="facts"><div><dt>Role</dt><dd>Unity developer — interaction, locomotion, optimization</dd></div><div><dt>Team</dt><dd>Multiplayer VR team</dd></div><div><dt>Platform</dt><dd>Meta Quest, SteamVR</dd></div><div><dt>Released</dt><dd>April 2024</dd></div></dl></div><div class="case-main"><figure class="case-media"><img src="media/alien-tag.jpg" alt="Alien Tag VR gameplay" loading="lazy"><figcaption>Alien Tag on Meta Quest and SteamVR.</figcaption></figure><div class="prose"><h4>The problem</h4><p>VR multiplayer tag sounds simple until comfort, latency and a standalone frame budget meet. Arm-swinging locomotion has to feel natural, interactions have to read at arm's length, and the game has to hold frame rate on Quest.</p><h4>What I built</h4><ul><li>VR interaction and locomotion systems for a multiplayer title.</li><li>Performance profiling and optimization for standalone VR.</li></ul><p class="links"><a href="https://meta.com/experiences/24925312987067827" target="_blank" rel="noopener">Meta Quest ↗</a><a href="https://store.steampowered.com/app/2672170/Alien_Tag/" target="_blank" rel="noopener">SteamVR ↗</a><a href="https://alientagvr.com" target="_blank" rel="noopener">alientagvr.com ↗</a></p><h4>Result</h4><p>Shipped free on Meta Quest and SteamVR in April 2024, and still live with built-in mods and custom maps.</p></div></div></article>
+<article class="case" id="geonua"><div class="case-head"><p class="kicker">03 · Educational game · Technical lead</p><h3>GEO NUA</h3><p class="case-sub">An educational game about the cultural heritage of Nusa Tenggara Timur.</p><dl class="facts"><div><dt>Role</dt><dd>Technical lead</dd></div><div><dt>Team</dt><dd>Cross-functional project team</dd></div><div><dt>Partners</dt><dd>LPDP, Kemendikbud</dd></div><div><dt>Focus</dt><dd>Level structure, navigation, HUD</dd></div></dl></div><div class="case-main"><figure class="case-media"><img src="media/map.jpg" alt="GEO NUA level map" loading="lazy"><figcaption>The GEO NUA level map.</figcaption></figure><div class="prose"><h4>The problem</h4><p>Heritage material is rich, but it is not automatically playable. The challenge was turning NTT cultural content into a world students could navigate on their own, without a teacher narrating every screen.</p><h4>What I built</h4><ul><li>Led the technical build as technical lead.</li><li>Built the level map and progression structure students use to move through the world.</li><li>Built the HUD and the interaction layer that connects learning content to the 3D scenes.</li></ul><h4>Result</h4><p>Built as a collaboration with LPDP and Kemendikbud.</p></div></div></article>
+</section>
+<section id="more"><h2>Also built</h2><ul class="also"><li><b>Lectra</b><span>Web app for teachers: lesson generation, 3D/AR models and quizzes. React, TypeScript, Three.js.</span></li><li><b>VR Chemistry Lab</b><span>A Unity VR laboratory environment for exploring chemistry experiments in a headset.</span></li><li><b>Puzzlefun</b><span>Commercial Android puzzle titles on Google Play.</span></li><li><b>Prototypes</b><span>NookPlay mini-games, a 3D survival prototype, a 2D platformer and a top-down farming game.</span></li></ul></section>
+<section id="art"><h2>3D animation</h2><div class="grid tall" id="t"></div></section>
 <section id="art-2d"><h2>2D character animation</h2><p>Thirty-six front-view poses across five characters — a boy (Raka) and four animal mascots: cat (Milo), rabbit (Lala), bear (Bobo) and fox (Riko). Actions and expressions from stretching and hopping to jumps and reactions. Filter by character; click any pose to enlarge it.</p><div class="f2d" role="group" aria-label="Filter by character"><button data-c="all" class="on">All characters (36)</button><button data-c="boy">Boy · Raka (16)</button><button data-c="cat">Cat · Milo (5)</button><button data-c="rabbit">Rabbit · Lala (5)</button><button data-c="bear">Bear · Bobo (5)</button><button data-c="fox">Fox · Riko (5)</button></div><div class="g2d" id="two"></div><dialog id="lb" aria-label="Enlarged pose"><figure><img alt=""><figcaption></figcaption><form method="dialog"><button class="x" aria-label="Close">×</button></form></figure></dialog></section>
 <section id="experience"><h2>Experience</h2><table>
-<tr><td>2026</td><td><b>PRAHARA</b>, creator and lead developer<p>3D action RPG with combo combat, dodge and parry, boss fights and AI behavior trees.</p></td></tr>
-<tr><td>2018–now</td><td><b>Unity and Unreal developer</b>, independent and institutional projects<p>2D, 3D and VR games, Android releases (Puzzlefun), Alien Tag VR, custom editor tools and build automation.</p></td></tr>
-<tr><td>Project</td><td><b>GEO NUA</b>, technical lead<p>Educational game on the cultural heritage of Nusa Tenggara Timur, with LPDP and Kemendikbud.</p></td></tr>
-<tr><td>2020–now</td><td><b>Guest lecturer</b>, BINUS, ITB, UPI<p>Unity and Unreal development, optimization and VR.</p></td></tr>
-<tr><td>Now</td><td><b>r2studiodev</b>, founder and instructor<p>Coding, English and Cambridge programs.</p></td></tr>
-<tr><td>2023–25</td><td><b>Algorithmics Indonesia</b>, instructor<p>Math, science and coding for ages 6–14.</p></td></tr>
-<tr><td>2025</td><td><b>Healthcare AI Hackathon</b>, winner, stroke subtheme<p>Neuropad, an AI-powered early stroke detection tool.</p></td></tr>
-<tr><td>2020</td><td><b>Captain Lungs 3D</b>, developer<p>Interactive 3D and WebAR app on the respiratory system. UPI thesis.</p></td></tr>
+<tr><td>2026</td><td><b>PRAHARA</b> — creator &amp; lead developer<p>3D action RPG: combo combat, parry, boss fights and behaviour-tree AI. Unity / C#.</p></td></tr>
+<tr><td>2024</td><td><b>Alien Tag VR</b> — Unity developer<p>Shipped multiplayer VR title on Meta Quest and SteamVR. Interaction, locomotion and performance optimization.</p></td></tr>
+<tr><td>Project</td><td><b>GEO NUA</b> — technical lead<p>Educational game on the cultural heritage of Nusa Tenggara Timur, with LPDP and Kemendikbud.</p></td></tr>
+<tr><td>2018–now</td><td><b>Independent game developer</b><p>2D, 3D and VR projects, Android releases (Puzzlefun), custom Unity editor tools and build automation.</p></td></tr>
+<tr><td>2020–now</td><td><b>Guest lecturer</b> — BINUS, ITB, UPI<p>Unity, Unreal, C#, optimization and VR workshops for students and lecturers.</p></td></tr>
+<tr><td>2019–25</td><td><b>Teaching</b> — r2studiodev, Algorithmics, schools<p>Founder and instructor; science, maths and coding for ages 6–14, with 100+ students a year.</p></td></tr>
+<tr><td>2025</td><td><b>Neuropad</b> — hackathon winner<p>AI-assisted early stroke detection tool; Indonesia Healthcare AI Hackathon, Ministry of Health RI with AWS.</p></td></tr>
+<tr><td>2020</td><td><b>Captain Lungs 3D</b> — developer<p>Interactive 3D and WebAR app on the respiratory system; undergraduate thesis.</p></td></tr>
 </table></section>
-<section id="about"><h2>About</h2><div class="ab"><p class="big">I write the gameplay and make the art that goes into it. Most of my work is in games that teach, and I also teach people how to build them.</p>
-<dl><dt>Engines</dt><dd>Unity (C#, Shader Graph), Unreal (C++, Blueprints), Godot</dd><dt>Art</dt><dd>Blender, Photoshop, sprites, animation, game UI</dd><dt>Platforms</dt><dd>Android, PC, VR, WebGL</dd><dt>Education</dt><dd>S.Pd, Science Education, Universitas Pendidikan Indonesia, 2020</dd></dl></div></section>
-<footer id="contact"><h2>Let’s make a game.</h2><p>Open to remote game development and art roles.</p><a class="mail" href="mailto:shafiradev62@gmail.com">shafiradev62@gmail.com</a>
-<div class="meta"><span>Bandung, Indonesia (UTC+7)</span><a href="https://github.com/shafiradev62-bit">GitHub</a><span>© 2026 Rahmi Vina Shafira</span></div></footer>
-<div class="sidenav" aria-label="Quick navigation"><a href="#top" data-s="top"><span>Top</span></a><a href="#work" data-s="work"><span>Work</span></a><a href="#lectra" data-s="lectra"><span>Lectra</span></a><a href="#avocado" data-s="avocado"><span>AvocadoDAO</span></a><a href="#art" data-s="art"><span>3D clips</span></a><a href="#art-2d" data-s="art-2d"><span>2D art</span></a><a href="#experience" data-s="experience"><span>Experience</span></a><a href="#about" data-s="about"><span>About</span></a><a href="#contact" data-s="contact"><span>Contact</span></a></div>
+<section id="about"><p class="kicker">About</p><h2>Gameplay first.</h2><div class="ab"><div><p class="big">I'm a Unity gameplay programmer. I build the systems that make action games feel fair — combat, boss AI, camera, input — and I make the art that goes into them.</p><p>Since 2018 I've shipped a multiplayer VR title, built funded educational games, and published Android titles. I care about frame data, readable telegraphs, and tools that let designers tune feel without waiting on a build.</p><p>I also teach Unity and Unreal to students and lecturers at BINUS, ITB and UPI — which keeps my explanations of complex systems honest.</p></div><dl><dt>Role</dt><dd>Unity Gameplay Programmer</dd><dt>Gameplay</dt><dd>Combat, parry and dodge, hitboxes, animation state machines, boss AI and behaviour trees, camera</dd><dt>Engines</dt><dd>Unity (C#) primary; Unreal Engine and Godot working knowledge</dd><dt>VR &amp; platforms</dt><dd>OpenXR, Meta Quest, SteamVR, Android, WebGL</dd><dt>Art</dt><dd>Blender, Photoshop, 2D character animation, game UI</dd><dt>Education</dt><dd>S.Pd, Science Education, Universitas Pendidikan Indonesia, 2020</dd></dl></div></section>
+<div class="collab"><h3>Collaborations</h3><ul><li><img src="media/logo-unj.png" alt="Universitas Negeri Jakarta"></li><li><img src="media/logo-lpdp.png" alt="LPDP"></li><li><img src="media/logo-kemendikbud.png" alt="Kemendikbud"></li><li><img src="media/logo-kemendikdasmen.png" alt="Kemendikdasmen"></li><li><img src="media/logo-ais-bali.svg" alt="Australian Independent School Bali"></li></ul><ul class="more"><li><img src="media/logo-ugm.png" alt="Universitas Gadjah Mada"></li><li><img src="media/logo-itb.png" alt="Institut Teknologi Bandung"></li><li><img src="media/logo-upi.png" alt="Universitas Pendidikan Indonesia"></li><li><img src="media/logo-uny.png" alt="Universitas Negeri Yogyakarta"></li><li><img src="media/logo-unesa.png" alt="Universitas Negeri Surabaya"></li><li><img src="media/logo-uns.png" alt="Universitas Sebelas Maret"></li><li><img src="media/logo-itenas.png" alt="ITENAS Bandung"></li><li><img src="media/logo-ubaya.png" alt="Universitas Surabaya"></li><li><img src="media/logo-unipa.png" alt="Universitas Papua"></li></ul></div>
+<div class="upicollab"><img src="media/logo-upi.png" alt="Universitas Pendidikan Indonesia"><div><h3>Collaboration with Universitas Pendidikan Indonesia (UPI)</h3><p>Guest lecturer &amp; mentor — Unity, Unreal, C#, C++, optimization and VR workshops (2020–present). Home institution: S.Pd in Science Education (2020), and Captain Lungs 3D, my undergraduate thesis — an interactive 3D and WebAR learning app on the respiratory system.</p></div></div>
+<footer id="contact"><p class="kicker">Contact</p><h2>Let’s build combat that feels good.</h2><p>Open to remote Unity gameplay roles and contract work.</p><a class="mail" href="mailto:shafiradev62@gmail.com">shafiradev62@gmail.com</a>
+<div class="meta"><span>Bandung, Indonesia (UTC+7)</span><a href="https://github.com/studiomonvo-web">GitHub</a><span>© 2026 Rahmi Vina Shafira</span></div></footer>
+<div class="sidenav" aria-label="Quick navigation"><a href="#top" data-s="top"><span>Top</span></a><a href="#work" data-s="work"><span>Work</span></a><a href="#art" data-s="art"><span>3D animation</span></a><a href="#art-2d" data-s="art-2d"><span>2D art</span></a><a href="#experience" data-s="experience"><span>Experience</span></a><a href="#about" data-s="about"><span>About</span></a><a href="#contact" data-s="contact"><span>Contact</span></a></div>
 <button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 <script>
 const card=([f,t,d])=>`<figure><div class="shot"><video src="media/${f}.mp4" poster="media/${f}.jpg" muted loop playsinline preload="none" tabindex="0"></video></div><figcaption><h3>${t}</h3><p>${d}</p></figcaption></figure>`;
-g.innerHTML=[
-['nookplay','NookPlay','Casual mini-games, including air hockey.'],
-['platformer','Side-scrolling platformer','2D traversal and hazards in a hand-painted setting.'],
-['survival','3D survival prototype','Third-person combat, inventory hotbar and touch controls.'],
-['portal','3D adventure','Exploration with portals between areas.'],
-['snow','Snow world','3D open area with quest tracker, minimap and HUD.'],
-['math','Counting game','Mobile math activity with 3D scenes and instant feedback.'],
-['map','Geo Nua','Educational game level map. Collaboration with LPDP.'],
-['farm','Farming game','Top-down 2D world and settings menu.']].map(card).join('');
 t.innerHTML=[['cine1','Reply All','3D character animation.'],['cine2','Bedroom scene','3D character and prop shot.'],['cine3','Studio desk','3D character animation.'],['cine4','Night shift','3D character animation.']].map(card).join('');
 const CHN={boy:'Raka (boy)',cat:'Milo (cat)',rabbit:'Lala (rabbit)',bear:'Bobo (bear)',fox:'Riko (fox)'};
 const poses=[
@@ -152,7 +203,7 @@ let fc2d='all';const apply2d=()=>document.querySelectorAll('#two figure').forEac
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{fc2d=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));apply2d()});
 document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const[ch,f,label]=poses[+t.dataset.i],im=lb.querySelector('img');im.src=`media/2d/${ch}/${f}`;im.alt=t.querySelector('img').alt;lb.querySelector('figcaption').textContent=`${CHN[ch]} — ${label}`;lb.showModal()});
 lb.onclick=e=>{if(e.target===lb)lb.close()};
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector('.reel').pause();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 document.querySelectorAll('.grid video').forEach(v=>{
 v.onmouseenter=()=>v.play();v.onmouseleave=()=>v.pause();
 v.onclick=()=>{v.controls=true;v.muted=false;v.play();v.requestFullscreen&&v.requestFullscreen()};
@@ -164,7 +215,7 @@ document.querySelectorAll('section[id],footer[id],.hero').forEach(s=>secObs.obse
 const toTopBtn=document.getElementById('toTop');
 addEventListener('scroll',()=>toTopBtn.classList.toggle('show',scrollY>600),{passive:true});
 toTopBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-document.querySelectorAll('section h2,.collab,.upicollab,#g figure,#t figure,.vrwork,.g2d figure,table tr,.ab>*,footer .mail').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%5)*60)+'ms'});
+document.querySelectorAll('section h2,.case,.also li,.collab,.upicollab,#t figure,.g2d figure,table tr,.ab>*,footer .mail').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%5)*60)+'ms'});
 const rvObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}})},{threshold:0.12});
 document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
 addEventListener('scroll',()=>document.querySelector('nav').classList.toggle('scrolled',scrollY>10),{passive:true});
