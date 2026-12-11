@@ -13,8 +13,9 @@ Sections:
 - **Lectra** — web app for teachers (lesson material, 3D models with AR,
   quizzes)
 - **3D clips** — Blender character/scene animation clips
-- **2D character animation** — gallery of 30 hand-drawn character poses
-  (16 front view, 14 side view) with view filters and click-to-enlarge
+- **2D character animation** — gallery of 30 character poses (16 front view,
+  14 side view) with view filters and click-to-enlarge. Rebuilt with
+  `tools/rebuild-2d.py` (Pillow): one consistent character, no random props
 - **Experience / About** — career history, engines and art tools
 
 Assets live in `media/` (2D poses in `media/2d/`).
