@@ -76,16 +76,27 @@ footer{margin:56px 3vw 3vw;padding:38px 6vw}
 .emb img{height:52vh}
 .vrwork{margin-top:28px}
 }
+section[id],footer[id],.hero{scroll-margin-top:86px}
+.rbtn{display:inline-block;margin-top:16px;background:#ff7a45;color:#1d1a18;font-weight:700;padding:10px 20px;border-radius:999px;text-decoration:none}
+nav .rbtn{margin-top:0;padding:7px 16px}
+.sidenav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:6;display:none;flex-direction:column;gap:12px}
+@media(min-width:900px){.sidenav{display:flex}}
+.sidenav a{position:relative;width:11px;height:11px;border-radius:50%;background:#6b5f55;display:block;text-decoration:none}
+.sidenav a.on{background:#ff7a45}
+.sidenav a span{position:absolute;right:22px;top:50%;transform:translateY(-50%);background:#2a2623;color:#f3eee8;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.sidenav a:hover span,.sidenav a.on span{opacity:1}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:#ff7a45;color:#1d1a18;font-size:20px;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px #0008}
+#toTop.show{opacity:1;pointer-events:auto}
 </style></head><body>
-<nav><a href="#">Rahmi Vina Shafira</a><div><a href="#work">Work</a><a href="#lectra">Lectra</a><a href="#art">3D clips</a><a href="#art-2d">2D art</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
-<div class="hero"><video class="reel" src="media/survival.mp4" poster="media/survival.jpg" autoplay muted loop playsinline></video><header class="intro"><img src="media/rahmi.jpg" alt="Rahmi Vina S"><div><h1>Rahmi Vina Shafira</h1><p>Game developer and 2D/3D artist in Indonesia (UTC+7). Unity, Unreal, Godot and Blender. Open to remote roles.</p></div></header></div>
+<nav><a href="#top">Rahmi Vina Shafira</a><div><a href="#work">Work</a><a href="#lectra">Lectra</a><a href="#avocado">Avocado</a><a href="#art">3D clips</a><a href="#art-2d">2D art</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a><a class="rbtn" href="media/Rahmi-Vina-Shafira-Resume.pdf" download>Resume ↓</a></div></nav>
+<div class="hero" id="top"><video class="reel" src="media/survival.mp4" poster="media/survival.jpg" autoplay muted loop playsinline></video><header class="intro"><img src="media/rahmi.jpg" alt="Rahmi Vina S"><div><h1>Rahmi Vina Shafira</h1><p>Game developer and 2D/3D artist in Indonesia (UTC+7). Unity, Unreal, Godot and Blender. Open to remote roles.</p><a class="rbtn" href="media/Rahmi-Vina-Shafira-Resume.pdf" download>Download résumé (PDF)</a></div></header></div>
 <div class="collab"><h3>Collaborations</h3><ul><li><img src="media/logo-unj.png" alt="Universitas Negeri Jakarta"></li><li><img src="media/logo-lpdp.png" alt="LPDP"></li><li><img src="media/logo-kemendikbud.png" alt="Kemendikbud"></li><li><img src="media/logo-kemendikdasmen.png" alt="Kemendikdasmen"></li><li><img src="media/logo-ais-bali.svg" alt="Australian Independent School Bali"></li></ul><ul class="more"><li><img src="media/logo-ugm.png" alt="Universitas Gadjah Mada"></li><li><img src="media/logo-itb.png" alt="Institut Teknologi Bandung"></li><li><img src="media/logo-upi.png" alt="Universitas Pendidikan Indonesia"></li><li><img src="media/logo-uny.png" alt="Universitas Negeri Yogyakarta"></li><li><img src="media/logo-unesa.png" alt="Universitas Negeri Surabaya"></li><li><img src="media/logo-uns.png" alt="Universitas Sebelas Maret"></li><li><img src="media/logo-itenas.png" alt="ITENAS Bandung"></li><li><img src="media/logo-ubaya.png" alt="Universitas Surabaya"></li><li><img src="media/logo-unipa.png" alt="Universitas Papua"></li></ul></div>
 <section id="work"><h2>Work</h2><div class="grid" id="g"></div><figure class="vrwork"><div class="shot vratio"><video src="media/vr-chemistry.mp4" poster="media/vr-chemistry.jpg" controls muted loop playsinline preload="metadata"></video></div><figcaption><h3>VR Chemistry Lab</h3><p>Virtual-reality chemistry laboratory experience — overview video.</p></figcaption></figure></section>
 <section id="lectra"><h2>Lectra</h2><p>A web app for teachers: type a lesson topic and get lesson material, 3D models with AR view and .glb download, a quiz, and a library of ready 3D objects. Built with React, TypeScript and Three.js.</p><video class="lv" src="media/lectra.mp4" poster="media/lectra.jpg" controls muted loop playsinline preload="metadata"></video></section>
 <section id="avocado"><h2>AvocadoDAO</h2><p>Avocado DAO is a Web3 gaming guild: play games, join quests and earn rewards. Preview below — click to open the live site.</p><a class="emb" href="https://avocadodao.io" target="_blank" rel="noopener" aria-label="Open AvocadoDAO (avocadodao.io)"><img src="media/avocado.jpg" alt="Preview of the AvocadoDAO homepage" loading="lazy"><span class="embbtn">Open avocadodao.io ↗</span></a></section>
 <section id="art"><h2>3D clips</h2><div class="grid tall" id="t"></div></section>
 <section id="art-2d"><h2>2D character animation</h2><p>Thirty-six front-view poses across five characters — a boy (Raka) and four animal mascots: cat (Milo), rabbit (Lala), bear (Bobo) and fox (Riko). Actions and expressions from stretching and hopping to jumps and reactions. Filter by character; click any pose to enlarge it.</p><div class="f2d" role="group" aria-label="Filter by character"><button data-c="all" class="on">All characters (36)</button><button data-c="boy">Boy · Raka (16)</button><button data-c="cat">Cat · Milo (5)</button><button data-c="rabbit">Rabbit · Lala (5)</button><button data-c="bear">Bear · Bobo (5)</button><button data-c="fox">Fox · Riko (5)</button></div><div class="g2d" id="two"></div><dialog id="lb" aria-label="Enlarged pose"><figure><img alt=""><figcaption></figcaption><form method="dialog"><button class="x" aria-label="Close">×</button></form></figure></dialog></section>
-<section><h2>Experience</h2><table>
+<section id="experience"><h2>Experience</h2><table>
 <tr><td>2026</td><td><b>PRAHARA</b>, creator and lead developer<p>3D action RPG with combo combat, dodge and parry, boss fights and AI behavior trees.</p></td></tr>
 <tr><td>2018–now</td><td><b>Unity and Unreal developer</b>, independent and institutional projects<p>2D, 3D and VR games, Android releases (Puzzlefun), Alien Tag VR, custom editor tools and build automation.</p></td></tr>
 <tr><td>Project</td><td><b>GEO NUA</b>, technical lead<p>Educational game on the cultural heritage of Nusa Tenggara Timur, with LPDP and Kemendikbud.</p></td></tr>
@@ -99,6 +110,8 @@ footer{margin:56px 3vw 3vw;padding:38px 6vw}
 <dl><dt>Engines</dt><dd>Unity (C#, Shader Graph), Unreal (C++, Blueprints), Godot</dd><dt>Art</dt><dd>Blender, Photoshop, sprites, animation, game UI</dd><dt>Platforms</dt><dd>Android, PC, VR, WebGL</dd><dt>Education</dt><dd>S.Pd, Science Education, Universitas Pendidikan Indonesia, 2020</dd></dl></div></section>
 <footer id="contact"><h2>Let’s make a game.</h2><p>Open to remote game development and art roles.</p><a class="mail" href="mailto:shafiradev62@gmail.com">shafiradev62@gmail.com</a>
 <div class="meta"><span>Bandung, Indonesia (UTC+7)</span><a href="https://github.com/shafiradev62-bit">GitHub</a><span>© 2026 Rahmi Vina Shafira</span></div></footer>
+<div class="sidenav" aria-label="Quick navigation"><a href="#top" data-s="top"><span>Top</span></a><a href="#work" data-s="work"><span>Work</span></a><a href="#lectra" data-s="lectra"><span>Lectra</span></a><a href="#avocado" data-s="avocado"><span>AvocadoDAO</span></a><a href="#art" data-s="art"><span>3D clips</span></a><a href="#art-2d" data-s="art-2d"><span>2D art</span></a><a href="#experience" data-s="experience"><span>Experience</span></a><a href="#about" data-s="about"><span>About</span></a><a href="#contact" data-s="contact"><span>Contact</span></a></div>
+<button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 <script>
 const card=([f,t,d])=>`<figure><div class="shot"><video src="media/${f}.mp4" poster="media/${f}.jpg" muted loop playsinline preload="none" tabindex="0"></video></div><figcaption><h3>${t}</h3><p>${d}</p></figcaption></figure>`;
 g.innerHTML=[
@@ -130,4 +143,10 @@ v.onmouseenter=()=>v.play();v.onmouseleave=()=>v.pause();
 v.onclick=()=>{v.controls=true;v.muted=false;v.play();v.requestFullscreen&&v.requestFullscreen()};
 v.onkeydown=e=>{if(e.key==='Enter')v.onclick()}});
 document.onfullscreenchange=()=>{if(!document.fullscreenElement)document.querySelectorAll('.grid video').forEach(v=>{v.controls=false;v.pause()})};
+const spyLinks=[...document.querySelectorAll('.sidenav a')];
+const secObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)spyLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id],footer[id],.hero').forEach(s=>secObs.observe(s));
+const toTopBtn=document.getElementById('toTop');
+addEventListener('scroll',()=>toTopBtn.classList.toggle('show',scrollY>600),{passive:true});
+toTopBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 </script></body></html>
