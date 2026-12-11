@@ -25,14 +25,15 @@ static file server.
 ## Media
 
 - `media/prahara.jpg` — hero background
-- `media/prahara-poster.jpg` — PRAHARA case-study key art
+- `media/prahara-poster.jpg` — PRAHARA video poster
+- `media/portal.mp4` — PRAHARA gameplay clip (40s, 960×440)
 - `media/alien-tag.jpg` — Alien Tag store screenshot
 - `media/map.jpg` — GEO NUA level map
 - `media/Rahmi-Vina-Shafira-Resume.pdf` — public resume (no phone number)
 
-PRAHARA gameplay capture is not included yet. When a 60–90 second clip is
-available, drop it at `media/prahara.mp4` and swap the PRAHARA case-study
-`<img>` for a `<video>` with `poster="media/prahara-poster.jpg"`.
+PRAHARA gameplay currently uses `media/portal.mp4`. When a longer capture is
+ready, drop it at `media/prahara.mp4` and update the `<source>` in the PRAHARA
+case study.
 
 ## Resume
 
