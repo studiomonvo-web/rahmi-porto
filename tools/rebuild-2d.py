@@ -104,9 +104,10 @@ POSES = [
 ]
 
 
-INK    = (42, 29, 22)
+INK    = (78, 54, 38)
+SOFTBROW = (110, 76, 50)
 SKIN   = (201, 138, 90);  SKIN_F = (172, 118, 74)
-HAIR   = (51, 37, 31);    HAIR_D = (34, 24, 19)
+HAIR   = (94, 64, 42);    HAIR_D = (70, 46, 30)
 SHIRT  = (245, 185, 33);  SHIRT_F= (211, 154, 22)
 PANTS  = (201, 59, 43);   PANTS_F= (168, 47, 34)
 SHOE   = (46, 107, 216);  SHOE_F = (35, 88, 178)
@@ -154,7 +155,7 @@ def limb_poly(pts, widths, grow=0):
     return left + right[::-1], smp
 
 def limb(d, pts, widths, color):
-    poly, smp = limb_poly(pts, widths, grow=13)
+    poly, smp = limb_poly(pts, widths, grow=9)
     d.polygon(scpts(poly), fill=INK)
     poly, _ = limb_poly(pts, widths)
     d.polygon(scpts(poly), fill=color)
@@ -163,7 +164,7 @@ def limb(d, pts, widths, color):
         d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=color)
 
 def torso(d, pts, widths, color):
-    poly, _ = limb_poly(pts, widths, grow=13)
+    poly, _ = limb_poly(pts, widths, grow=9)
     d.polygon(scpts(poly), fill=INK)
     poly, _ = limb_poly(pts, widths)
     d.polygon(scpts(poly), fill=color)
@@ -171,12 +172,12 @@ def torso(d, pts, widths, color):
 def poly_smooth(d, pts, color, closed=True, outline=True):
     smp = catmull(pts, closed=closed, per=5)
     d.polygon(scpts([(x, y) for x, y, _ in smp]), fill=color,
-              outline=INK if outline else None, width=5*S if outline else 1)
+              outline=INK if outline else None, width=4*S if outline else 1)
 
 def circ(d, c, r, fill, outline=True):
     c = sc(c); r *= S
     d.ellipse([c[0]-r, c[1]-r, c[0]+r, c[1]+r], fill=fill,
-              outline=INK if outline else None, width=5*S if outline else 1)
+              outline=INK if outline else None, width=4*S if outline else 1)
 
 def hand(d, wrist, elbow, skin, thumb_sign=1):
     dx, dy = wrist[0]-elbow[0], wrist[1]-elbow[1]
@@ -235,50 +236,49 @@ def leg(d, hip, kn, ft, far=False, side=False):
 
 def mouth_draw(d, cx, cy, kind, w=42):
     if kind == 'flat':
-        d.line([sc((cx-w, cy)), sc((cx+w, cy))], fill=INK, width=6*S)
+        d.line([sc((cx-w, cy)), sc((cx+w, cy))], fill=INK, width=5*S)
     elif kind == 'o':
         r = 15*S; c = sc((cx, cy+4))
         d.ellipse([c[0]-r, c[1]-r, c[0]+r, c[1]+r], fill=(90,40,38), outline=INK, width=4*S)
     elif kind == 'smile':
-        d.arc([sc((cx-w, cy-18)), sc((cx+w, cy+28))], 15, 165, fill=INK, width=6*S)
+        d.arc([sc((cx-w, cy-18)), sc((cx+w, cy+28))], 15, 165, fill=INK, width=5*S)
     elif kind == 'smirk':
-        d.arc([sc((cx-w-4, cy-16)), sc((cx+w+14, cy+26))], 20, 150, fill=INK, width=6*S)
+        d.arc([sc((cx-w-4, cy-16)), sc((cx+w+14, cy+26))], 20, 150, fill=INK, width=5*S)
     elif kind == 'grin':
-        d.rounded_rectangle([sc((cx-w-4, cy-14)), sc((cx+w+4, cy+32))], radius=9*S, fill=WHITE, outline=INK, width=4*S)
-        d.line([sc((cx, cy-12)), sc((cx, cy+30))], fill=INK, width=3*S)
-        d.line([sc((cx-w+8, cy+9)), sc((cx+w-8, cy+9))], fill=INK, width=2*S)
+        d.pieslice([sc((cx-w-2, cy-12)), sc((cx+w+2, cy+32))], 0, 180, fill=(112,54,46), outline=INK, width=3*S)
+        d.pieslice([sc((cx-15, cy+14)), sc((cx+15, cy+32))], 0, 180, fill=TONGUE)
     elif kind == 'tongue':
-        d.arc([sc((cx-w, cy-16)), sc((cx+w, cy+26))], 15, 165, fill=INK, width=6*S)
+        d.arc([sc((cx-w, cy-16)), sc((cx+w, cy+26))], 15, 165, fill=INK, width=5*S)
         d.rounded_rectangle([sc((cx-15, cy+12)), sc((cx+15, cy+50))], radius=11*S, fill=TONGUE, outline=INK, width=4*S)
     else:
         d.pieslice([sc((cx-w-2, cy-16)), sc((cx+w+2, cy+42))], 0, 180, fill=(90,40,38), outline=INK, width=4*S)
         d.pieslice([sc((cx-18, cy+18)), sc((cx+18, cy+40))], 0, 180, fill=TONGUE)
 
-def eye_draw(d, x, y, kind, w=20, h=27):
+def eye_draw(d, x, y, kind, w=17, h=23):
     if kind == 'happy':
-        d.arc([sc((x-w, y-12)), sc((x+w, y+18))], 180, 360, fill=INK, width=7*S)
+        d.arc([sc((x-w, y-10)), sc((x+w, y+14))], 180, 360, fill=INK, width=5*S)
     elif kind == 'down':
-        d.arc([sc((x-w, y-16)), sc((x+w, y+12))], 0, 180, fill=INK, width=6*S)
+        d.arc([sc((x-w, y-13)), sc((x+w, y+10))], 0, 180, fill=INK, width=5*S)
     else:
-        d.ellipse([sc((x-w, y-h)), sc((x+w, y+h))], fill=WHITE, outline=INK, width=4*S)
-        r = 10*S; c = sc((x, y+4))
-        d.ellipse([c[0]-r, c[1]-r, c[0]+r, c[1]+r], fill=IRIS)
-        rp = 5*S
-        d.ellipse([c[0]-rp, c[1]-rp, c[0]+rp, c[1]+rp], fill=(20,12,8))
-        r2 = 3*S; c2 = sc((x+4, y-3))
+        # mata kawaii: oval cokelat gelap penuh + highlight dobel, tanpa garis kelopak tebal
+        d.ellipse([sc((x-w, y-h)), sc((x+w, y+h))], fill=(54,34,20), outline=INK, width=3*S)
+        c = sc((x-w//3, y-h//3)); r = 5*S
+        d.ellipse([c[0]-r, c[1]-r, c[0]+r, c[1]+r], fill=WHITE)
+        c2 = sc((x+w//3, y+h//3)); r2 = 3*S
         d.ellipse([c2[0]-r2, c2[1]-r2, c2[0]+r2, c2[1]+r2], fill=WHITE)
-        d.arc([sc((x-w-2, y-h-4)), sc((x+w+2, y+2))], 180, 340, fill=INK, width=5*S)
+        sgn = -1 if x < 380 else 1
+        d.line([sc((x+sgn*w*2//3, y-h+3)), sc((x+sgn*(w+5), y-h-2))], fill=INK, width=3*S)
 
 def brow_front(d, x, y, kind):
     if kind == 'raised':
-        d.arc([sc((x-30, y-12)), sc((x+30, y+14))], 200, 340, fill=INK, width=7*S)
+        d.arc([sc((x-30, y-12)), sc((x+30, y+14))], 200, 340, fill=SOFTBROW, width=5*S)
     elif kind == 'angry':
         inner = -1 if x < 380 else 1
-        d.line([sc((x+26*inner, y-8)), sc((x-20*inner, y+8))], fill=INK, width=7*S)
+        d.line([sc((x+26*inner, y-8)), sc((x-20*inner, y+8))], fill=SOFTBROW, width=5*S)
     elif kind == 'sad':
-        d.line([sc((x-26, y+8)), sc((x+24, y-10))], fill=INK, width=7*S)
+        d.line([sc((x-26, y+8)), sc((x+24, y-10))], fill=SOFTBROW, width=5*S)
     else:
-        d.arc([sc((x-28, y-8)), sc((x+28, y+12))], 190, 330, fill=INK, width=7*S)
+        d.arc([sc((x-28, y-8)), sc((x+28, y+12))], 190, 330, fill=SOFTBROW, width=4*S)
 
 def head_pts_front(c):
     cx, cy = c; pts = []
@@ -331,23 +331,23 @@ def head_side_boy(d, c, face):
     d.ellipse([sc((cx-68, cy+22)), sc((cx-36, cy+58))], fill=SKIN)
     d.arc([sc((cx-70, cy+20)), sc((cx-34, cy+60))], 90, 270, fill=INK, width=4*S)
     d.ellipse([sc((cx+2, cy+36)), sc((cx+52, cy+62))], fill=BLUSH)
-    eye_draw(d, cx+42, cy-4, face.get('eye', 'open'), w=19, h=26)
+    eye_draw(d, cx+42, cy-4, face.get('eye', 'open'), w=17, h=23)
     bk = face.get('brow', 'straight'); x = cx+42
     if bk == 'raised':
-        d.arc([sc((x-28, cy-62)), sc((x+28, cy-34))], 200, 340, fill=INK, width=7*S)
+        d.arc([sc((x-28, cy-62)), sc((x+28, cy-34))], 200, 340, fill=SOFTBROW, width=5*S)
     elif bk == 'angry':
-        d.line([sc((x-28, cy-48)), sc((x+26, cy-34))], fill=INK, width=7*S)
+        d.line([sc((x-28, cy-48)), sc((x+26, cy-34))], fill=SOFTBROW, width=5*S)
     elif bk == 'sad':
-        d.line([sc((x-28, cy-34)), sc((x+26, cy-48))], fill=INK, width=7*S)
+        d.line([sc((x-28, cy-34)), sc((x+26, cy-48))], fill=SOFTBROW, width=5*S)
     else:
-        d.arc([sc((x-26, cy-52)), sc((x+26, cy-30))], 190, 330, fill=INK, width=7*S)
+        d.arc([sc((x-26, cy-52)), sc((x+26, cy-30))], 190, 330, fill=SOFTBROW, width=5*S)
     mouth_draw(d, cx+84, cy+88, face.get('mouth', 'smile'), w=30)
 
 # --- variasi karakter: 1 anak + 4 hewan (body/pose sama, kepala & warna beda) ---
 CHARS = {
  'boy':   dict(head='boy', fur=(201,138,90), fur_d=(172,118,74), shirt=SHIRT, shirt_d=SHIRT_F, pants=PANTS, pants_d=PANTS_F, shoe=SHOE, shoe_d=SHOE_F),
- 'cat':   dict(head='cat', fur=(245,234,214), fur_d=(222,206,182), shirt=(38,166,154), shirt_d=(31,140,130), pants=(232,164,52), pants_d=(204,142,40), shoe=(232,96,76), shoe_d=(204,78,62)),
- 'rabbit':dict(head='rabbit', fur=(248,248,246), fur_d=(226,228,228), shirt=(244,144,178), shirt_d=(222,120,156), pants=(128,120,220), pants_d=(108,100,196), shoe=(214,84,130), shoe_d=(190,70,114)),
+ 'cat':   dict(head='cat', fur=(246,220,194), fur_d=(224,196,166), shirt=(38,166,154), shirt_d=(31,140,130), pants=(232,164,52), pants_d=(204,142,40), shoe=(232,96,76), shoe_d=(204,78,62)),
+ 'rabbit':dict(head='rabbit', fur=(247,238,232), fur_d=(232,216,208), shirt=(244,144,178), shirt_d=(222,120,156), pants=(128,120,220), pants_d=(108,100,196), shoe=(214,84,130), shoe_d=(190,70,114)),
  'bear':  dict(head='bear', fur=(146,102,64), fur_d=(124,84,50), shirt=(84,168,84), shirt_d=(68,146,68), pants=(96,66,40), pants_d=(80,54,32), shoe=(196,150,92), shoe_d=(172,128,74)),
  'fox':   dict(head='fox', fur=(240,140,50), fur_d=(218,118,38), shirt=(52,120,224), shirt_d=(42,100,196), pants=(30,120,128), pants_d=(24,100,108), shoe=(238,238,238), shoe_d=(212,212,212)),
 }
@@ -464,7 +464,7 @@ def head_side_animal(d, c, face, an):
     d.arc([sc((cx-70, cy+20)), sc((cx-34, cy+60))], 90, 270, fill=INK, width=4*S)
     if an in ('cat', 'rabbit'):
         d.ellipse([sc((cx-14, cy+36)), sc((cx+38, cy+62))], fill=BLUSH)
-    eye_draw(d, cx+42, cy-4, face.get('eye', 'open'), w=19, h=26)
+    eye_draw(d, cx+42, cy-4, face.get('eye', 'open'), w=17, h=23)
     if an == 'cat':
         d.polygon(scpts([(cx+118,cy+28),(cx+136,cy+38),(cx+118,cy+50)]), fill=PINK, outline=INK, width=3*S)
         d.arc([sc((cx+88, cy+56)), sc((cx+124, cy+84))], 10, 160, fill=INK, width=4*S)
