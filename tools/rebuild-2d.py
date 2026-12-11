@@ -291,7 +291,7 @@ def head_pts_front(c):
         pts.append((x, y))
     return pts
 
-def head_front(d, c, face):
+def head_front_boy(d, c, face):
     cx, cy = c
     for sx in (-HR+2, HR-2):
         d.ellipse([sc((cx+sx-17, cy+8)), sc((cx+sx+17, cy+56))], fill=SKIN, outline=INK, width=5*S)
@@ -313,7 +313,7 @@ def head_front(d, c, face):
     for fx0, fy0, fx1, fy1 in [(-84,-98,-60,-30),(-16,-112,8,-40),(56,-104,78,-34)]:
         d.arc([sc((cx+fx0, cy+fy0)), sc((cx+fx1, cy+fy1))], 90, 230, fill=HAIR_D, width=4*S)
 
-def head_side(d, c, face):
+def head_side_boy(d, c, face):
     cx, cy = c
     # siluet profil: dahi -> hidung -> bibir -> dagu menyatu
     rel = [(0,-148),(62,-132),(105,-88),(118,-34),(122,2),(140,34),(124,56),(130,74),(122,94),
@@ -343,11 +343,185 @@ def head_side(d, c, face):
         d.arc([sc((x-26, cy-52)), sc((x+26, cy-30))], 190, 330, fill=INK, width=7*S)
     mouth_draw(d, cx+84, cy+88, face.get('mouth', 'smile'), w=30)
 
-def render(view, ov, face, prop):
+# --- variasi karakter: 1 anak + 4 hewan (body/pose sama, kepala & warna beda) ---
+CHARS = {
+ 'boy':   dict(head='boy', fur=(201,138,90), fur_d=(172,118,74), shirt=SHIRT, shirt_d=SHIRT_F, pants=PANTS, pants_d=PANTS_F, shoe=SHOE, shoe_d=SHOE_F),
+ 'cat':   dict(head='cat', fur=(245,234,214), fur_d=(222,206,182), shirt=(38,166,154), shirt_d=(31,140,130), pants=(232,164,52), pants_d=(204,142,40), shoe=(232,96,76), shoe_d=(204,78,62)),
+ 'rabbit':dict(head='rabbit', fur=(248,248,246), fur_d=(226,228,228), shirt=(244,144,178), shirt_d=(222,120,156), pants=(128,120,220), pants_d=(108,100,196), shoe=(214,84,130), shoe_d=(190,70,114)),
+ 'bear':  dict(head='bear', fur=(146,102,64), fur_d=(124,84,50), shirt=(84,168,84), shirt_d=(68,146,68), pants=(96,66,40), pants_d=(80,54,32), shoe=(196,150,92), shoe_d=(172,128,74)),
+ 'fox':   dict(head='fox', fur=(240,140,50), fur_d=(218,118,38), shirt=(52,120,224), shirt_d=(42,100,196), pants=(30,120,128), pants_d=(24,100,108), shoe=(238,238,238), shoe_d=(212,212,212)),
+}
+CUR = CHARS['boy']
+SUBSET = ['20_depan_berdiri.png','10_depan_lambaikan-tangan.png','22_depan_lompat-bintang.png',
+          '26_depan_kaget.png','30_depan_sorak.png','21_samping_jalan.png','18_samping_lari.png',
+          '04_samping_tendang.png','09_samping_terbang.png','06_samping_ketawa.png']
+PINK = (244,150,170); CREAM = (250,240,220); DARK = (52,38,34)
+
+def set_char(name):
+    global CUR, SKIN, SKIN_F, SHIRT, SHIRT_F, PANTS, PANTS_F, SHOE, SHOE_F
+    CUR = CHARS[name]
+    SKIN, SKIN_F = CUR['fur'], CUR['fur_d']
+    SHIRT, SHIRT_F = CUR['shirt'], CUR['shirt_d']
+    PANTS, PANTS_F = CUR['pants'], CUR['pants_d']
+    SHOE, SHOE_F = CUR['shoe'], CUR['shoe_d']
+
+def rellipse(cx, cy, rx, ry, ang):
+    a = math.radians(ang); pts = []
+    for k in range(20):
+        t = k/20*2*math.pi
+        x, y = math.cos(t)*rx, math.sin(t)*ry
+        pts.append((cx + x*math.cos(a) - y*math.sin(a), cy + x*math.sin(a) + y*math.cos(a)))
+    return pts
+
+def head_front_animal(d, c, face, an):
+    cx, cy = c; fur = CUR['fur']
+    if an == 'cat':
+        earL = [(cx-124,cy-70),(cx-142,cy-162),(cx-56,cy-112)]; earR = [(cx+x,cy+y) for x,y in [(124,-70),(142,-162),(56,-112)]]
+        poly_smooth(d, earL, fur); poly_smooth(d, earR, fur)
+        for e in (earL, earR):
+            inn = [(x+(cx-x)*0.28, y+(cy-58-y)*0.28) for x, y in e]
+            d.polygon(scpts(inn), fill=PINK)
+    elif an == 'rabbit':
+        for sx, ang in ((-64,-12),(64,10)):
+            d.polygon(scpts(rellipse(cx+sx, cy-196, 33, 94, ang)), fill=fur, outline=INK, width=5*S)
+            d.polygon(scpts(rellipse(cx+sx, cy-190, 17, 66, ang)), fill=PINK)
+    elif an == 'bear':
+        for sx in (-106, 106):
+            circ(d, (cx+sx, cy-102), 42, fur); circ(d, (cx+sx, cy-102), 20, CREAM, outline=False)
+    elif an == 'fox':
+        earL = [(cx-122,cy-66),(cx-146,cy-190),(cx-50,cy-112)]; earR = [(cx+x,cy+y) for x,y in [(122,-66),(146,-190),(50,-112)]]
+        poly_smooth(d, earL, fur); poly_smooth(d, earR, fur)
+        for e in (earL, earR):
+            inn = [(x+(cx-x)*0.3, y+(cy-70-y)*0.3) for x, y in e]
+            d.polygon(scpts(inn), fill=PINK)
+            tip = [e[1], (e[1][0]+(e[0][0]-e[1][0])*0.35, e[1][1]+(e[0][1]-e[1][1])*0.35),
+                   (e[1][0]+(e[2][0]-e[1][0])*0.35, e[1][1]+(e[2][1]-e[1][1])*0.35)]
+            d.polygon(scpts(tip), fill=DARK)
+    poly_smooth(d, head_pts_front(c), fur)
+    if an == 'fox':  # pipi/dagu putih
+        d.ellipse([sc((cx-78, cy+14)), sc((cx+78, cy+118))], fill=CREAM)
+        for sx in (-1, 1):
+            poly_smooth(d, [(cx+sx*116,cy+2),(cx+sx*154,cy+30),(cx+sx*114,cy+54)], fur)
+    if an == 'bear':  # moncong krem
+        d.ellipse([sc((cx-62, cy+16)), sc((cx+62, cy+102))], fill=CREAM, outline=INK, width=5*S)
+    if an in ('cat', 'rabbit'):
+        for sx in (-84, 84):
+            d.ellipse([sc((cx+sx-24, cy+28)), sc((cx+sx+24, cy+52))], fill=BLUSH)
+    ek = face.get('eye', 'open')
+    eye_draw(d, cx-54, cy+8, ek); eye_draw(d, cx+54, cy+8, ek)
+    if an == 'cat':
+        for fx in (-34, 0, 34):
+            d.line([sc((cx+fx, cy-104)), sc((cx+fx, cy-78))], fill=CUR['fur_d'], width=5*S)
+        d.polygon(scpts([(cx-11,cy+36),(cx+11,cy+36),(cx,cy+52)]), fill=PINK, outline=INK, width=3*S)
+        for sx in (-1, 1):
+            d.arc([sc((cx+sx*2-20, cy+46)), sc((cx+sx*2+20, cy+72))], 10, 170, fill=INK, width=4*S)
+            for dy in (-10, 2, 14):
+                d.line([sc((cx+sx*66, cy+50+dy)), sc((cx+sx*128, cy+42+dy))], fill=INK, width=3*S)
+    elif an == 'rabbit':
+        d.ellipse([sc((cx-10, cy+34)), sc((cx+10, cy+48))], fill=PINK, outline=INK, width=3*S)
+        d.arc([sc((cx-26, cy+44)), sc((cx+26, cy+72))], 15, 165, fill=INK, width=5*S)
+        d.rounded_rectangle([sc((cx-13, cy+62)), sc((cx+13, cy+86))], radius=5*S, fill=WHITE, outline=INK, width=3*S)
+        d.line([sc((cx, cy+64)), sc((cx, cy+84))], fill=INK, width=2*S)
+    elif an == 'bear':
+        d.ellipse([sc((cx-19, cy+26)), sc((cx+19, cy+50))], fill=DARK)
+        d.line([sc((cx, cy+50)), sc((cx, cy+68))], fill=INK, width=4*S)
+        d.arc([sc((cx-28, cy+52)), sc((cx+28, cy+86))], 15, 165, fill=INK, width=5*S)
+    elif an == 'fox':
+        d.ellipse([sc((cx-13, cy+34)), sc((cx+13, cy+52))], fill=DARK)
+        d.arc([sc((cx-30, cy+48)), sc((cx+30, cy+80))], 15, 165, fill=INK, width=5*S)
+
+PROFILE = {
+ 'cat':    [(0,-148),(60,-134),(102,-90),(116,-36),(118,4),(130,36),(114,58),(120,76),(110,98),(98,124),(58,148),(-10,152),(-78,128),(-125,74),(-148,-8),(-132,-92),(-74,-136)],
+ 'rabbit': [(0,-146),(58,-130),(100,-86),(114,-30),(116,8),(124,34),(112,54),(118,74),(114,96),(102,122),(60,146),(-10,150),(-78,126),(-124,72),(-146,-8),(-130,-90),(-72,-134)],
+ 'bear':   [(0,-148),(64,-130),(106,-84),(120,-28),(128,14),(140,52),(132,92),(114,120),(76,144),(0,152),(-80,124),(-126,70),(-148,-10),(-130,-94),(-74,-136)],
+ 'fox':    [(0,-148),(62,-132),(104,-86),(116,-28),(124,2),(138,26),(156,52),(134,70),(142,90),(118,118),(76,144),(-6,150),(-80,124),(-126,70),(-148,-8),(-132,-92),(-74,-136)],
+}
+
+def head_side_animal(d, c, face, an):
+    cx, cy = c; fur = CUR['fur']
+    if an == 'cat':
+        poly_smooth(d, [(cx-102,cy-96),(cx-110,cy-172),(cx-48,cy-124)], fur)
+        poly_smooth(d, [(cx+16,cy-134),(cx+22,cy-202),(cx+74,cy-122)], fur)
+        d.polygon(scpts([(cx-88,cy-112),(cx-92,cy-152),(cx-62,cy-122)]), fill=PINK)
+        d.polygon(scpts([(cx+30,cy-138),(cx+34,cy-182),(cx+60,cy-132)]), fill=PINK)
+    elif an == 'rabbit':
+        for ex, ey, ang in ((-36,-196,-14),(40,-190,10)):
+            d.polygon(scpts(rellipse(cx+ex, cy+ey, 31, 88, ang)), fill=fur, outline=INK, width=5*S)
+            d.polygon(scpts(rellipse(cx+ex, cy+ey+6, 15, 62, ang)), fill=PINK)
+    elif an == 'bear':
+        circ(d, (cx-84, cy-112), 38, fur); circ(d, (cx-84, cy-112), 18, CREAM, outline=False)
+    elif an == 'fox':
+        poly_smooth(d, [(cx-66,cy-120),(cx-78,cy-196),(cx-20,cy-128)], fur)
+        poly_smooth(d, [(cx+30,cy-132),(cx+44,cy-206),(cx+88,cy-114)], fur)
+        d.polygon(scpts([(cx-58,cy-130),(cx-64,cy-172),(cx-34,cy-130)]), fill=PINK)
+        d.polygon(scpts([(cx+42,cy-140),(cx+50,cy-182),(cx+72,cy-128)]), fill=PINK)
+    poly_smooth(d, [(cx+x, cy+y) for x, y in PROFILE[an]], fur)
+    if an == 'fox':
+        poly_smooth(d, [(cx+96,cy+48),(cx+150,cy+58),(cx+132,cy+92),(cx+108,cy+104),(cx+88,cy+84),(cx+88,cy+60)], CREAM, outline=False)
+    if an == 'bear':
+        d.ellipse([sc((cx+72, cy+30)), sc((cx+148, cy+104))], fill=CREAM, outline=INK, width=4*S)
+    d.ellipse([sc((cx-68, cy+22)), sc((cx-36, cy+58))], fill=fur)
+    d.arc([sc((cx-70, cy+20)), sc((cx-34, cy+60))], 90, 270, fill=INK, width=4*S)
+    if an in ('cat', 'rabbit'):
+        d.ellipse([sc((cx-14, cy+36)), sc((cx+38, cy+62))], fill=BLUSH)
+    eye_draw(d, cx+42, cy-4, face.get('eye', 'open'), w=19, h=26)
+    if an == 'cat':
+        d.polygon(scpts([(cx+118,cy+28),(cx+136,cy+38),(cx+118,cy+50)]), fill=PINK, outline=INK, width=3*S)
+        d.arc([sc((cx+88, cy+56)), sc((cx+124, cy+84))], 10, 160, fill=INK, width=4*S)
+        for dy in (-8, 4, 16):
+            d.line([sc((cx+108, cy+62+dy)), sc((cx+168, cy+54+dy))], fill=INK, width=3*S)
+    elif an == 'rabbit':
+        d.ellipse([sc((cx+112, cy+26)), sc((cx+132, cy+42))], fill=PINK, outline=INK, width=3*S)
+        d.arc([sc((cx+84, cy+66)), sc((cx+120, cy+92))], 15, 160, fill=INK, width=4*S)
+        d.rounded_rectangle([sc((cx+100, cy+84)), sc((cx+124, cy+104))], radius=4*S, fill=WHITE, outline=INK, width=3*S)
+    elif an == 'bear':
+        d.ellipse([sc((cx+122, cy+38)), sc((cx+150, cy+62))], fill=DARK)
+        d.line([sc((cx+130, cy+62)), sc((cx+128, cy+80))], fill=INK, width=4*S)
+        d.arc([sc((cx+104, cy+70)), sc((cx+138, cy+98))], 15, 150, fill=INK, width=4*S)
+    elif an == 'fox':
+        d.ellipse([sc((cx+140, cy+42)), sc((cx+162, cy+62))], fill=DARK)
+        d.arc([sc((cx+100, cy+72)), sc((cx+138, cy+102))], 15, 160, fill=INK, width=4*S)
+
+def head_front(d, c, face):
+    return head_front_boy(d, c, face) if CUR['head'] == 'boy' else head_front_animal(d, c, face, CUR['head'])
+
+def head_side(d, c, face):
+    return head_side_boy(d, c, face) if CUR['head'] == 'boy' else head_side_animal(d, c, face, CUR['head'])
+
+def tail(d, P, view):
+    an = CUR['head']
+    if an == 'boy':
+        return
+    hc = P['hipC']; fur = CUR['fur']
+    if view == 'side':
+        if an == 'cat':
+            limb(d, [(hc[0]-52,hc[1]+10),(hc[0]-118,hc[1]+66),(hc[0]-146,hc[1]+150),(hc[0]-122,hc[1]+228)], [30,26,20], fur)
+            circ(d, (hc[0]-122,hc[1]+228), 17, CUR['fur_d'], outline=False)
+        elif an == 'rabbit':
+            circ(d, (hc[0]-64, hc[1]+18), 34, fur)
+        elif an == 'bear':
+            d.ellipse([sc((hc[0]-98,hc[1]-12)), sc((hc[0]-38,hc[1]+42))], fill=CUR['fur_d'], outline=INK, width=5*S)
+        elif an == 'fox':
+            poly_smooth(d, [(hc[0]-36,hc[1]-34),(hc[0]-148,hc[1]+24),(hc[0]-176,hc[1]+126),(hc[0]-118,hc[1]+214),(hc[0]-52,hc[1]+128)], fur)
+            d.polygon(scpts([(hc[0]-176,hc[1]+126),(hc[0]-118,hc[1]+214),(hc[0]-88,hc[1]+158)]), fill=CREAM)
+    else:
+        if an == 'cat':
+            limb(d, [(hc[0]+64,hc[1]+16),(hc[0]+118,hc[1]+84),(hc[0]+114,hc[1]+168)], [27,23,18], fur)
+        elif an == 'rabbit':
+            circ(d, (hc[0]+82, hc[1]+26), 30, fur)
+        elif an == 'bear':
+            circ(d, (hc[0]+78, hc[1]+22), 26, CUR['fur_d'])
+        elif an == 'fox':
+            poly_smooth(d, [(hc[0]+92,hc[1]-24),(hc[0]+188,hc[1]+56),(hc[0]+178,hc[1]+184),(hc[0]+102,hc[1]+124)], fur)
+            d.ellipse([sc((hc[0]+128,hc[1]+128)), sc((hc[0]+184,hc[1]+190))], fill=CREAM)
+
+def render(view, ov, face, prop, char='boy'):
+    set_char(char)
     P = dict(FB if view == 'front' else SB); P.update(ov)
     im = Image.new('RGBA', (W*S, H*S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.ellipse([sc((230, 897)), sc((530, 933))], fill=(0, 0, 0, 70))
+    tail(d, P, view)
     if view == 'front':
         leg(d, P['hipL'], P['knL'], P['ftL'], far=True)
         leg(d, P['hipR'], P['knR'], P['ftR'])
@@ -390,21 +564,27 @@ def render(view, ov, face, prop):
         circ(d, (hand_p[0]-30, hand_p[1]-34), 27, BALLC)
     return im.resize((W, H), Image.LANCZOS)
 
-for fn, view, ov, face, prop in POSES:
-    render(view, ov, face, prop).save(os.path.join(OUT, fn))
-print('rendered', len(POSES))
+by_file = {p[0]: p[1:] for p in POSES}
+JOBS = [('boy', p) for p in POSES]
+for _an in ('cat', 'rabbit', 'bear', 'fox'):
+    for _fn in SUBSET:
+        JOBS.append((_an, (_fn,) + by_file[_fn]))
+for _ch, (_fn, _view, _ov, _face, _prop) in JOBS:
+    os.makedirs(os.path.join(OUT, _ch), exist_ok=True)
+    render(_view, _ov, _face, _prop, _ch).save(os.path.join(OUT, _ch, _fn))
+print('rendered', len(JOBS))
 
-files = [p[0] for p in POSES]
-cols, tw, th = 6, 300, 400
+files = [(ch, p[0]) for ch, p in JOBS]
+cols, tw, th = 7, 270, 360
 rows = (len(files)+cols-1)//cols
 sheet = Image.new('RGB', (cols*tw, rows*th), (38, 34, 31))
 dr = ImageDraw.Draw(sheet)
-for i, f in enumerate(files):
-    im = Image.open(os.path.join(OUT, f)).convert('RGBA')
+for i, (ch, f) in enumerate(files):
+    im = Image.open(os.path.join(OUT, ch, f)).convert('RGBA')
     im.thumbnail((tw-16, th-44))
     x = (i % cols)*tw + (tw-im.width)//2
     y = (i // cols)*th + 6 + (th-44-im.height)//2
     sheet.paste(im, (x, y), im)
-    dr.text(((i % cols)*tw+10, (i // cols)*th+th-30), f[:28], fill=(255, 200, 150))
+    dr.text(((i % cols)*tw+10, (i // cols)*th+th-30), f'{ch[:4]} {f[:20]}', fill=(255, 200, 150))
 sheet.save(os.path.join(tempfile.gettempdir(), 'rebuilt_contact.png'))
 print('contact saved')
