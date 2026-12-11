@@ -691,10 +691,12 @@ ANIMAL_POSES = {
     hipN=(352,568), knN=(252,668), ftN=(148,762), knF=(452,682), ftF=(518,818)), dict(mouth='grin'), None),
 ],
 }
-JOBS = [('boy', p) for p in POSES]
+# Side-view poses removed from the portfolio: front view only, all characters
+JOBS = [('boy', p) for p in POSES if p[1] == 'front']
 for _an, _plist in ANIMAL_POSES.items():
     for _p in _plist:
-        JOBS.append((_an, _p))
+        if _p[1] == 'front':
+            JOBS.append((_an, _p))
 for _ch, (_fn, _view, _ov, _face, _prop) in JOBS:
     os.makedirs(os.path.join(OUT, _ch), exist_ok=True)
     render(_view, _ov, _face, _prop, _ch).save(os.path.join(OUT, _ch, _fn))
