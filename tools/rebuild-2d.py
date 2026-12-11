@@ -183,26 +183,15 @@ def hand(d, wrist, elbow, skin, thumb_sign=1):
     dx, dy = wrist[0]-elbow[0], wrist[1]-elbow[1]
     L = math.hypot(dx, dy) or 1; ux, uy = dx/L, dy/L
     vx, vy = -uy*thumb_sign, ux*thumb_sign
-    cx, cy = wrist[0]+ux*24, wrist[1]+uy*24
+    cx, cy = wrist[0]+ux*26, wrist[1]+uy*26
     def pt(a, b): return (cx + ux*a + vx*b, cy + uy*a + vy*b)
-    palm = []
-    for k in range(16):
-        a = k/16*2*math.pi
-        palm.append(pt(math.cos(a)*30, math.sin(a)*24))
-    d.polygon(scpts(palm), fill=INK)
-    # ibu jari
-    tc = pt(2, -26)
-    d.ellipse([sc((tc[0]-16, tc[1]-13)), sc((tc[0]+16, tc[1]+13))], fill=INK)
-    d.ellipse([sc((tc[0]-11, tc[1]-9)), sc((tc[0]+11, tc[1]+9))], fill=skin)
-    palm2 = []
-    for k in range(16):
-        a = k/16*2*math.pi
-        palm2.append(pt(math.cos(a)*25, math.sin(a)*20))
-    d.polygon(scpts(palm2), fill=skin, outline=INK, width=4*S)
-    # garis jari
-    for off in (-9, 0, 9):
-        a = pt(18, off); b = pt(25, off*0.7)
-        d.line([sc(a), sc(b)], fill=INK, width=2*S)
+    # satu bentuk telapak utuh: ibu jari menyatu di outline sisi -b, ujung jari bergelombang
+    outline = [(-15,-16),(-2,-20),(4,-30),(12,-33),(18,-26),(16,-18),(24,-14),
+               (28,-9),(26,-3),(29,2),(26,8),(24,14),(15,19),(4,21),(-8,19),(-15,12)]
+    poly_smooth(d, [pt(a, b) for a, b in outline], skin)
+    # lekuk antar-jari di ujung
+    for b0, b1 in ((-7,-5),(0,0),(7,5)):
+        d.line([sc(pt(27, b0)), sc(pt(17, b1))], fill=INK, width=2*S)
 
 def shoe(d, ft, color, side=False):
     if side:
