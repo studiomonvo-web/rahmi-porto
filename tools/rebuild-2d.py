@@ -389,7 +389,7 @@ def head_front_animal(d, c, face, an):
         for sx in (-106, 106):
             circ(d, (cx+sx, cy-102), 42, fur); circ(d, (cx+sx, cy-102), 20, CREAM, outline=False)
     elif an == 'fox':
-        earL = [(cx-122,cy-66),(cx-146,cy-190),(cx-50,cy-112)]; earR = [(cx+x,cy+y) for x,y in [(122,-66),(146,-190),(50,-112)]]
+        earL = [(cx-104,cy-84),(cx-84,cy-198),(cx-30,cy-118)]; earR = [(cx+x,cy+y) for x,y in [(104,-84),(84,-198),(30,-118)]]
         poly_smooth(d, earL, fur); poly_smooth(d, earR, fur)
         for e in (earL, earR):
             inn = [(x+(cx-x)*0.3, y+(cy-70-y)*0.3) for x, y in e]
@@ -400,8 +400,6 @@ def head_front_animal(d, c, face, an):
     poly_smooth(d, head_pts_front(c), fur)
     if an == 'fox':  # pipi/dagu putih
         d.ellipse([sc((cx-78, cy+14)), sc((cx+78, cy+118))], fill=CREAM)
-        for sx in (-1, 1):
-            poly_smooth(d, [(cx+sx*116,cy+2),(cx+sx*154,cy+30),(cx+sx*114,cy+54)], fur)
     if an == 'bear':  # moncong krem
         d.ellipse([sc((cx-62, cy+16)), sc((cx+62, cy+102))], fill=CREAM, outline=INK, width=5*S)
     if an in ('cat', 'rabbit'):
