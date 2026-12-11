@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahmi Vina Shafira, game developer and 2D/3D artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#fff;color:#111;font:17px/1.6 Figtree,system-ui,sans-serif}
+a{color:inherit}p{color:#555;max-width:60ch}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(44px,8vw,112px);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.02em;margin-bottom:28px}h3{font-size:22px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 5vw;background:#ffffffe6;backdrop-filter:blur(14px);font-weight:600}
+nav a{text-decoration:none;margin-left:22px;font-size:15px}nav a:first-child{margin:0}nav a:hover{color:#d9381e}
+.hero{position:relative;margin:0 2vw;min-height:min(82vh,760px);border-radius:24px;overflow:hidden;display:flex;align-items:flex-end}
+.reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro{position:relative;width:100%;padding:140px 4vw 36px;background:linear-gradient(transparent,#000000e6 55%)}
+.intro img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #d9381e;margin-bottom:16px}
+.intro p{color:#e3e5ec;font-size:19px;margin-top:10px}
+.collab{margin:16px 2vw 0;padding:24px 4vw;border-radius:16px;background:#fff;color:#111}.collab ul{list-style:none;padding:16px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}.collab img{display:block;height:64px;max-width:200px;object-fit:contain}
+section{max-width:1280px;margin:0 auto;padding:96px 5vw 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 20px}
+@media(min-width:900px){#g{grid-template-columns:repeat(6,1fr)}#g figure{grid-column:span 2}#g figure:nth-child(-n+2){grid-column:span 3}}
+.shot{border-radius:16px;overflow:hidden;background:#eee;cursor:pointer;transition:transform .2s}
+.shot:hover{transform:translateY(-4px)}
+.grid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+figcaption{padding-top:14px}
+.tall{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center}.tall video{aspect-ratio:9/16}
+table{width:100%;border-collapse:collapse}td{padding:20px 16px 20px 0;border-top:1px solid #ddd;vertical-align:top}td:first-child{white-space:nowrap;width:110px;color:#d9381e;font-weight:600}
+.about p{margin-bottom:16px;font-size:19px}
+footer{margin:96px 2vw 2vw;padding:56px 5vw;border-radius:24px;background:#eee}
+@media(prefers-reduced-motion:reduce){.shot{transition:none}}
+.lx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:24px}.lx img{width:100%;display:block;border-radius:16px}.lx .wide{grid-column:1/-1}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px}.ab .big{color:#111;font:500 clamp(24px,2.6vw,34px)/1.35 'Bricolage Grotesque',system-ui,sans-serif}
+dl{display:grid;grid-template-columns:110px 1fr}dt,dd{border-top:1px solid #ddd;padding:14px 0}dt{color:#d9381e;font-weight:600}
+footer{background:#d9381e;color:#111}footer p{color:#111}footer h2{font-size:clamp(44px,8vw,104px);margin-bottom:12px}
+.mail{display:inline-block;margin:28px 0 48px;font:800 clamp(20px,4.2vw,52px)/1.2 'Bricolage Grotesque',system-ui,sans-serif;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:2px solid #111;padding-top:20px;font-weight:600}
+.collab .more{justify-content:flex-start;gap:12px 32px;border-top:1px solid #ddd;margin-top:20px;font-weight:600}.collab .more img{height:64px}
+.intro,.intro h1,.intro p{color:#fff}.intro img{border-color:#fff}.collab{margin:0 5vw;padding:32px 0;border-radius:0;border-bottom:1px solid #ddd}footer{background:#111;color:#fff}footer p{color:#bbb}.meta{border-color:#444}
+body{background:#1d1a18;color:#f3eee8}nav{background:#1d1a18eb}p,footer p{color:#b8afa6}h1,h2,h3,.ab .big{color:#f3eee8}.intro p{color:#fff}
+.shot{background:#2a2623}td,dt,dd{border-color:#3d3733}td:first-child,dt,nav a:hover{color:#ff7a45}.collab{margin:16px 2vw 0;padding:28px 4vw;border:0;border-radius:16px;background:#f3eee8;color:#1d1a18}.collab h3{color:#1d1a18}
+footer{background:#ff7a45;color:#1d1a18}footer h2,footer p{color:#1d1a18}.meta{border-color:#1d1a18}
+.lv{display:block;width:100%;margin-top:24px;border-radius:16px}
+@media(min-width:900px){.tall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.f2d{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.f2d button{font:600 15px Figtree,system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid #3d3733;background:transparent;color:#f3eee8;cursor:pointer}.f2d button.on{background:#ff7a45;border-color:#ff7a45;color:#1d1a18}
+.g2d{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-top:20px}.g2d figure{margin:0}.g2d figure[hidden]{display:none}.tile{width:100%;aspect-ratio:3/4;padding:12px;border:0;border-radius:16px;background:#2a2623;cursor:zoom-in;display:flex;align-items:center;justify-content:center;transition:transform .2s}.tile:hover{transform:translateY(-4px)}.tile img{max-width:100%;max-height:100%;object-fit:contain}.g2d figcaption{padding-top:10px;font-size:15px;color:#b8afa6}.g2d figcaption b{color:#f3eee8;display:block;font-weight:600}
+#lb{border:0;padding:0;background:#2a2623;border-radius:16px;max-width:min(92vw,560px);width:100%;color:#f3eee8}#lb::backdrop{background:#000c}#lb img{display:block;max-width:100%;max-height:78vh;margin:0 auto;padding:20px}#lb figcaption{padding:0 20px 18px;text-align:center}#lb .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:#ff7a45;color:#1d1a18;font-size:20px;cursor:pointer;line-height:1}#lb figure{position:relative;margin:0}
+</style></head><body>
+<nav><a href="#">Rahmi Vina Shafira</a><div><a href="#work">Work</a><a href="#lectra">Lectra</a><a href="#art">3D clips</a><a href="#art-2d">2D art</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<div class="hero"><video class="reel" src="media/survival.mp4" poster="media/survival.jpg" autoplay muted loop playsinline></video><header class="intro"><img src="media/rahmi.jpg" alt="Rahmi Vina S"><div><h1>Rahmi Vina Shafira</h1><p>Game developer and 2D/3D artist in Indonesia (UTC+7). Unity, Unreal, Godot and Blender. Open to remote roles.</p></div></header></div>
+<div class="collab"><h3>Collaborations</h3><ul><li><img src="media/logo-unj.png" alt="Universitas Negeri Jakarta"></li><li><img src="media/logo-lpdp.png" alt="LPDP"></li><li><img src="media/logo-kemendikbud.png" alt="Kemendikbud"></li><li><img src="media/logo-kemendikdasmen.png" alt="Kemendikdasmen"></li><li><img src="media/logo-ais-bali.svg" alt="Australian Independent School Bali"></li></ul><ul class="more"><li><img src="media/logo-ugm.png" alt="Universitas Gadjah Mada" onerror="this.replaceWith(this.alt)"></li><li><img src="media/logo-itb.png" alt="Institut Teknologi Bandung" onerror="this.replaceWith(this.alt)"></li><li><img src="media/logo-upi.png" alt="Universitas Pendidikan Indonesia" onerror="this.replaceWith(this.alt)"></li><li><img src="media/logo-uny.png" alt="Universitas Negeri Yogyakarta" onerror="this.replaceWith(this.alt)"></li><li><img src="media/logo-unesa.png" alt="Universitas Negeri Surabaya" onerror="this.replaceWith(this.alt)"></li><li><img src="media/logo-uns.png" alt="Universitas Sebelas Maret" onerror="this.replaceWith(this.alt)"></li><li><img src="media/logo-itenas.png" alt="ITENAS Bandung" onerror="this.replaceWith(this.alt)"></li><li><img src="media/logo-ubaya.png" alt="Universitas Surabaya" onerror="this.replaceWith(this.alt)"></li><li><img src="media/logo-unipa.png" alt="Universitas Papua" onerror="this.replaceWith(this.alt)"></li></ul></div>
+<section id="work"><h2>Work</h2><div class="grid" id="g"></div></section>
+<section id="lectra"><h2>Lectra</h2><p>A web app for teachers: type a lesson topic and get lesson material, 3D models with AR view and .glb download, a quiz, and a library of ready 3D objects. Built with React, TypeScript and Three.js.</p><video class="lv" src="media/lectra.mp4" poster="media/lectra.jpg" controls muted loop playsinline preload="metadata"></video></section>
+<section id="art"><h2>3D clips</h2><div class="grid tall" id="t"></div></section>
+<section id="art-2d"><h2>2D character animation</h2><p>Thirty hand-drawn character poses for a 2D animation: front and side views covering everyday actions and expressions, from walking and climbing poses to jumps, runs and reactions. Click any pose to enlarge it.</p><div class="f2d" role="group" aria-label="Filter poses by view"><button data-f="all" class="on">All poses (30)</button><button data-f="depan">Front view (16)</button><button data-f="samping">Side view (14)</button></div><div class="g2d" id="two"></div><dialog id="lb" aria-label="Enlarged pose"><figure><img alt=""><figcaption></figcaption><form method="dialog"><button class="x" aria-label="Close">×</button></form></figure></dialog></section>
+<section><h2>Experience</h2><table>
+<tr><td>2026</td><td><b>PRAHARA</b>, creator and lead developer<p>3D action RPG with combo combat, dodge and parry, boss fights and AI behavior trees.</p></td></tr>
+<tr><td>2018–now</td><td><b>Unity and Unreal developer</b>, independent and institutional projects<p>2D, 3D and VR games, Android releases (Puzzlefun), Alien Tag VR, custom editor tools and build automation.</p></td></tr>
+<tr><td>Project</td><td><b>GEO NUA</b>, technical lead<p>Educational game on the cultural heritage of Nusa Tenggara Timur, with LPDP and Kemendikbud.</p></td></tr>
+<tr><td>2020–now</td><td><b>Guest lecturer</b>, BINUS, ITB, UPI<p>Unity and Unreal development, optimization and VR.</p></td></tr>
+<tr><td>Now</td><td><b>r2studiodev</b>, founder and instructor<p>Coding, English and Cambridge programs.</p></td></tr>
+<tr><td>2023–25</td><td><b>Algorithmics Indonesia</b>, instructor<p>Math, science and coding for ages 6–14.</p></td></tr>
+<tr><td>2025</td><td><b>Healthcare AI Hackathon</b>, winner, stroke subtheme<p>Neuropad, an AI-powered early stroke detection tool.</p></td></tr>
+<tr><td>2020</td><td><b>Captain Lungs 3D</b>, developer<p>Interactive 3D and WebAR app on the respiratory system. UPI thesis.</p></td></tr>
+</table></section>
+<section id="about"><h2>About</h2><div class="ab"><p class="big">I write the gameplay and make the art that goes into it. Most of my work is in games that teach, and I also teach people how to build them.</p>
+<dl><dt>Engines</dt><dd>Unity (C#, Shader Graph), Unreal (C++, Blueprints), Godot</dd><dt>Art</dt><dd>Blender, Photoshop, sprites, animation, game UI</dd><dt>Platforms</dt><dd>Android, PC, VR, WebGL</dd><dt>Education</dt><dd>S.Pd, Science Education, Universitas Pendidikan Indonesia, 2020</dd></dl></div></section>
+<footer id="contact"><h2>Let’s make a game.</h2><p>Open to remote game development and art roles.</p><a class="mail" href="mailto:shafiradev62@gmail.com">shafiradev62@gmail.com</a>
+<div class="meta"><span>Bandung, Indonesia (UTC+7)</span><a href="https://github.com/shafiradev62-bit">GitHub</a><span>© 2026 Rahmi Vina Shafira</span></div></footer>
+<script>
+const card=([f,t,d])=>`<figure><div class="shot"><video src="media/${f}.mp4" poster="media/${f}.jpg" muted loop playsinline preload="none" tabindex="0"></video></div><figcaption><h3>${t}</h3><p>${d}</p></figcaption></figure>`;
+g.innerHTML=[
+['nookplay','NookPlay','Casual mini-games, including air hockey.'],
+['platformer','Side-scrolling platformer','2D traversal and hazards in a hand-painted setting.'],
+['survival','3D survival prototype','Third-person combat, inventory hotbar and touch controls.'],
+['portal','3D adventure','Exploration with portals between areas.'],
+['snow','Snow world','3D open area with quest tracker, minimap and HUD.'],
+['math','Counting game','Mobile math activity with 3D scenes and instant feedback.'],
+['map','Level map','2D world map with level selection.'],
+['farm','Farming game','Top-down 2D world and settings menu.']].map(card).join('');
+t.innerHTML=[['cine1','Reply All','3D character animation.'],['cine2','Bedroom scene','3D character and prop shot.'],['cine3','Studio desk','3D character animation.'],['cine4','Night shift','3D character animation.']].map(card).join('');
+const poses=[
+['01_samping_lempar.png','Throw','samping'],['02_depan_loncat-satu-kaki.png','One-leg hop','depan'],['03_samping_lesu.png','Slumped','samping'],['04_samping_tendang.png','Kick','samping'],['05_samping_angkat-tinggi.png','Lift high','samping'],['06_samping_ketawa.png','Laughing','samping'],['07_depan_pahlawan.png','Hero pose','depan'],['08_depan_otot.png','Muscle pose','depan'],['09_samping_terbang.png','Flying','samping'],['10_depan_lambaikan-tangan.png','Waving','depan'],['11_depan_malu.png','Shy','depan'],['12_samping_seluncur.png','Sliding','samping'],['13_depan_lompat.png','Jump','depan'],['14_depan_tangan-di-pinggang.png','Hands on hips','depan'],['15_depan_disko.png','Disco','depan'],['16_samping_tunjuk.png','Pointing','samping'],['17_samping_hormat.png','Salute','samping'],['18_samping_lari.png','Running','samping'],['19_samping_lunge.png','Lunge','samping'],['20_depan_berdiri.png','Standing','depan'],['21_samping_jalan.png','Walking','samping'],['22_depan_lompat-bintang.png','Star jump','depan'],['23_depan_pesawat.png','Airplane','depan'],['24_depan_tangan-ke-atas.png','Arms up','depan'],['25_depan_jongkok.png','Squatting','depan'],['26_depan_kaget.png','Surprised','depan'],['27_samping_baris.png','Lining up','samping'],['28_depan_tendang-samping.png','Side kick','depan'],['29_samping_mengendap.png','Sneaking','samping'],['30_depan_sorak.png','Cheering','depan']];
+two.innerHTML=poses.map(([f,label,v],i)=>`<figure data-v="${v}"><button class="tile" data-i="${i}" aria-label="Enlarge pose: ${label}"><img src="media/2d/${f}" alt="2D character pose, ${label}, ${v==='depan'?'front':'side'} view" loading="lazy" decoding="async"></button><figcaption><b>${label}</b>${v==='depan'?'Front view':'Side view'} · No. ${String(i+1).padStart(2,'0')}</figcaption></figure>`).join('');
+document.querySelectorAll('.f2d button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.f2d button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#two figure').forEach(fg=>fg.hidden=b.dataset.f!=='all'&&fg.dataset.v!==b.dataset.f)});
+document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const[f,label,v]=poses[+t.dataset.i],im=lb.querySelector('img');im.src='media/2d/'+f;im.alt=t.querySelector('img').alt;lb.querySelector('figcaption').textContent=`${label} — ${v==='depan'?'front':'side'} view`;lb.showModal()});
+lb.onclick=e=>{if(e.target===lb)lb.close()};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector('.reel').pause();
+document.querySelectorAll('.grid video').forEach(v=>{
+v.onmouseenter=()=>v.play();v.onmouseleave=()=>v.pause();
+v.onclick=()=>{v.controls=true;v.muted=false;v.play();v.requestFullscreen&&v.requestFullscreen()};
+v.onkeydown=e=>{if(e.key==='Enter')v.onclick()}});
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)document.querySelectorAll('.grid video').forEach(v=>{v.controls=false;v.pause()})};
+</script></body></html>
