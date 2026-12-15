@@ -20,7 +20,7 @@ section{max-width:1280px;margin:0 auto;padding:96px 5vw 0}
 @media(min-width:900px){#g{grid-template-columns:repeat(6,1fr)}#g figure{grid-column:span 2}#g figure:nth-child(-n+2){grid-column:span 3}}
 .shot{border-radius:16px;overflow:hidden;background:#eee;cursor:pointer;transition:transform .2s}
 .shot:hover{transform:translateY(-4px)}
-.grid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.grid video,.jungleswipe video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 figcaption{padding-top:14px}
 .tall{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center}.tall video{aspect-ratio:9/16}
 table{width:100%;border-collapse:collapse}td{padding:20px 16px 20px 0;border-top:1px solid #ddd;vertical-align:top}td:first-child{white-space:nowrap;width:110px;color:#d9381e;font-weight:600}
@@ -105,6 +105,16 @@ nav.scrolled{box-shadow:0 6px 24px #0007}
 .hero.prahara{display:block;min-height:0;padding:0;background:#0f0b09}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:opacity 1.1s ease}
 .hero-bg.fade{opacity:0}
+.junglewrap{position:relative;margin-top:28px}
+.jungleswipe{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 20px;scrollbar-width:none;cursor:grab}
+.jungleswipe::-webkit-scrollbar{display:none}
+.jungleswipe:active{cursor:grabbing}
+.jungleswipe figure{flex:0 0 min(82vw,520px);scroll-snap-align:start;margin:0}
+.junglenav{position:absolute;top:34%;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:#1d1a18e6;color:#ff7a45;font-size:26px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,color .2s}
+.junglenav:hover{background:#ff7a45;color:#1d1a18}
+.junglenav.prev{left:10px}
+.junglenav.next{right:10px}
+@media(max-width:640px){.junglenav{width:40px;height:40px;font-size:22px;top:30%}}
 .hero.prahara::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0b0ad9 0%,#0d0b0a8c 48%,#0d0b0a26 100%),linear-gradient(0deg,#0d0b0ae6 0%,#0d0b0a00 42%,#0d0b0a1a 100%)}
 .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end;padding:clamp(90px,13vh,150px) 4vw 48px;min-height:min(86vh,800px)}
 .prahara .intro{padding:0;background:none;width:auto}
@@ -170,7 +180,7 @@ nav>div{width:100%;justify-content:flex-start;gap:4px 12px}
 <article class="case" id="geonua"><div class="case-head"><p class="kicker">03 · Educational game · Technical lead</p><h3>GEO NUA</h3><p class="case-sub">An educational game about the cultural heritage of Nusa Tenggara Timur.</p><dl class="facts"><div><dt>Role</dt><dd>Technical lead</dd></div><div><dt>Team</dt><dd>Cross functional project team</dd></div><div><dt>Partners</dt><dd>LPDP, Kemendikbud</dd></div><div><dt>Focus</dt><dd>Level structure, navigation, HUD</dd></div></dl></div><div class="case-main"><figure class="case-media"><img src="media/map.jpg" alt="GEO NUA level map" loading="lazy"><figcaption>The GEO NUA level map.</figcaption></figure><div class="prose"><h4>The problem</h4><p>Heritage material is rich, but it is not automatically playable. The challenge was turning NTT cultural content into a world students could navigate on their own, without a teacher narrating every screen.</p><h4>What I built</h4><ul><li>Led the technical build as technical lead.</li><li>Built the level map and progression structure students use to move through the world.</li><li>Built the HUD and the interaction layer that connects learning content to the 3D scenes.</li></ul><h4>Result</h4><p>Built as a collaboration with LPDP and Kemendikbud.</p></div></div></article>
 </section>
 <section id="more"><h2>Also built</h2><ul class="also"><li><b>Lectra</b><span>Web app for teachers: lesson generation, 3D/AR models and quizzes. React, TypeScript, Three.js.</span></li><li><b>VR Chemistry Lab</b><span>A Unity VR laboratory environment for exploring chemistry experiments in a headset.</span></li><li><b>Puzzlefun</b><span>Commercial Android puzzle titles on Google Play.</span></li><li><b>Prototypes</b><span>NookPlay mini games, a 3D survival prototype, a 2D platformer and a top down farming game.</span></li></ul></section>
-<section id="art"><h2>3D animation</h2><div class="grid tall" id="t"></div><h3 style="margin-top:64px">Jungle environment</h3><p class="section-lede" style="margin-top:14px">Besides gameplay programming I also work as a 3D artist building real time scenes and moving characters through them. These clips show my environment work with layered foliage, stone ruins, fog and atmospheric light, plus traversal animation and a third person camera following the character along the jungle path.</p><div class="grid" id="jungle"></div></section>
+<section id="art"><h2>3D animation</h2><div class="grid tall" id="t"></div><h3 style="margin-top:64px">Jungle environment</h3><p class="section-lede" style="margin-top:14px">Besides gameplay programming I also work as a 3D artist building real time scenes and moving characters through them. These clips show my environment work with layered foliage, stone ruins, fog and atmospheric light, plus traversal animation and a third person camera following the character along the jungle path.</p><div class="junglewrap"><button class="junglenav prev" type="button" aria-label="Previous jungle clip">‹</button><div class="jungleswipe" id="jungle"></div><button class="junglenav next" type="button" aria-label="Next jungle clip">›</button></div></section>
 <section id="art-2d"><h2>2D character animation</h2><p>Thirty six front view poses across five characters, a boy (Raka) and four animal mascots: cat (Milo), rabbit (Lala), bear (Bobo) and fox (Riko). Actions and expressions from stretching and hopping to jumps and reactions. Filter by character; click any pose to enlarge it.</p><div class="f2d" role="group" aria-label="Filter by character"><button data-c="all" class="on">All characters (36)</button><button data-c="boy">Boy · Raka (16)</button><button data-c="cat">Cat · Milo (5)</button><button data-c="rabbit">Rabbit · Lala (5)</button><button data-c="bear">Bear · Bobo (5)</button><button data-c="fox">Fox · Riko (5)</button></div><div class="g2d" id="two"></div><dialog id="lb" aria-label="Enlarged pose"><figure><img alt=""><figcaption></figcaption><form method="dialog"><button class="x" aria-label="Close">×</button></form></figure></dialog></section>
 <section id="experience"><h2>Experience</h2><table>
 <tr><td>2026</td><td><b>PRAHARA</b>, creator &amp; lead developer<p>3D action RPG: combo combat, parry, boss fights and behaviour tree AI. Unity / C#.</p></td></tr>
@@ -193,6 +203,13 @@ nav>div{width:100%;justify-content:flex-start;gap:4px 12px}
 const card=([f,t,d])=>`<figure><div class="shot"><video src="media/${f}.mp4" poster="media/${f}.jpg" muted loop playsinline preload="none" tabindex="0"></video></div><figcaption><h3>${t}</h3><p>${d}</p></figcaption></figure>`;
 t.innerHTML=[['cine1','Reply All','3D character animation.'],['cine2','Bedroom scene','3D character and prop shot.'],['cine3','Studio desk','3D character animation.'],['cine4','Night shift','3D character animation.']].map(card).join('');
 jungle.innerHTML=[['jungle_show_1','Jungle path','Real time 3D environment with stone ruins and dense foliage.'],['jungle_show_2','Forest run','Character traversal animation through layered jungle vegetation.'],['jungle_show_3','Ruin approach','Environment modeling with fog, rock formations and atmospheric light.'],['jungle_show_4','Exploration','Third person camera following the character through the forest.']].map(card).join('');
+document.querySelector('.junglenav.prev').onclick=()=>jungle.scrollBy({left:-540,behavior:'smooth'});
+document.querySelector('.junglenav.next').onclick=()=>jungle.scrollBy({left:540,behavior:'smooth'});
+let jd=false,jx=0,jsl=0,jmoved=false;
+jungle.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;jd=true;jmoved=false;jx=e.clientX;jsl=jungle.scrollLeft});
+addEventListener('pointermove',e=>{if(!jd)return;const dx=e.clientX-jx;if(Math.abs(dx)>6)jmoved=true;jungle.scrollLeft=jsl-dx});
+addEventListener('pointerup',()=>{jd=false;setTimeout(()=>jmoved=false,60)});
+jungle.addEventListener('click',e=>{if(jmoved){e.preventDefault();e.stopPropagation()}},true);
 const CHN={boy:'Raka (boy)',cat:'Milo (cat)',rabbit:'Lala (rabbit)',bear:'Bobo (bear)',fox:'Riko (fox)'};
 const poses=[
 ['boy','02_depan_loncat-satu-kaki.png','One leg hop','depan'],['boy','07_depan_pahlawan.png','Hero pose','depan'],['boy','08_depan_otot.png','Muscle pose','depan'],['boy','10_depan_lambaikan-tangan.png','Waving','depan'],['boy','11_depan_malu.png','Shy','depan'],['boy','13_depan_lompat.png','Jump','depan'],['boy','14_depan_tangan-di-pinggang.png','Hands on hips','depan'],['boy','15_depan_disko.png','Disco','depan'],['boy','20_depan_berdiri.png','Standing','depan'],['boy','22_depan_lompat-bintang.png','Star jump','depan'],['boy','23_depan_pesawat.png','Airplane','depan'],['boy','24_depan_tangan-ke-atas.png','Arms up','depan'],['boy','25_depan_jongkok.png','Squatting','depan'],['boy','26_depan_kaget.png','Surprised','depan'],['boy','28_depan_tendang-samping.png','Side kick','depan'],['boy','30_depan_sorak.png','Cheering','depan'],
@@ -217,11 +234,11 @@ v.addEventListener('timeupdate',()=>{const a=hv[hi],b=hv[1-hi];if(v!==a||rot||!a
 new IntersectionObserver(es=>es.forEach(e=>{const v=hv[hi];e.isIntersecting?v.play().catch(()=>{}):v.pause()})).observe(document.querySelector('.hero'));
 }
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
-document.querySelectorAll('.grid video').forEach(v=>{
+document.querySelectorAll('.grid video,.jungleswipe video').forEach(v=>{
 v.onmouseenter=()=>v.play();v.onmouseleave=()=>v.pause();
 v.onclick=()=>{v.controls=true;v.muted=false;v.play();v.requestFullscreen&&v.requestFullscreen()};
 v.onkeydown=e=>{if(e.key==='Enter')v.onclick()}});
-document.onfullscreenchange=()=>{if(!document.fullscreenElement)document.querySelectorAll('.grid video').forEach(v=>{v.controls=false;v.pause()})};
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)document.querySelectorAll('.grid video,.jungleswipe video').forEach(v=>{v.controls=false;v.pause()})};
 const spyLinks=[...document.querySelectorAll('.sidenav a')];
 const secObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)spyLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('section[id],footer[id],.hero').forEach(s=>secObs.observe(s));
