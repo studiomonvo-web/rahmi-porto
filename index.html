@@ -108,6 +108,35 @@ nav.scrolled{box-shadow:0 6px 24px #0007}
 .pagebg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#1d1a18}
 .pagebg video{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.95)}
 .pagebg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d0b0a9e 0%,#0d0b0a8c 45%,#0d0b0aa8 100%)}
+.hero-bg{transform:scale(1.06)}
+.pagebg video{transform:scale(1.12)}
+@keyframes heroIn{from{opacity:0;transform:translateY(38px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.intro img,.intro h1,.intro p,.intro .rbtn{animation:heroIn 1s cubic-bezier(.22,1,.36,1) both}
+.intro img{animation-delay:0s}
+.intro h1{animation-delay:.12s}
+.intro p{animation-delay:.22s}
+.intro .rbtn{animation-delay:.34s}
+.rv{transform:translateY(34px) scale(.97);filter:blur(6px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1),filter .85s cubic-bezier(.22,1,.36,1)}
+.rv.in{filter:blur(0)}
+.shot{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+.shot:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 20px 44px #00000080}
+.shot video{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.shot:hover video{transform:scale(1.06)}
+.tile{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.tile:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 16px 34px #00000080}
+.tile img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.tile:hover img{transform:scale(1.07)}
+.rbtn{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s,color .25s}
+.rbtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #00000070}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:#ff7a45;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+nav a:hover::after{transform:scaleX(1)}
+nav a.rbtn::after{display:none}
+.junglenav{transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s}
+.junglenav:hover{transform:scale(1.1)}
+.mail{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.mail:hover{transform:translateX(6px)}
+@media(prefers-reduced-motion:reduce){.rv{filter:none}.rbtn,.shot,.tile,.junglenav,.mail{transition:none}.rbtn:hover,.tile:hover,.shot:hover,.shot:hover video,.tile:hover img,.mail:hover{transform:none}}
 .relicswipe{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 20px;scrollbar-width:none;cursor:grab}
 .relicswipe::-webkit-scrollbar{display:none}
 .relicswipe:active{cursor:grabbing}
@@ -189,7 +218,7 @@ nav>div{width:100%;justify-content:flex-start;gap:4px 12px}
 </style></head><body>
 <div class="pagebg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" src="media/hero_jungle_3.mp4" tabindex="-1" disablepictureinpicture></video></div>
 <nav><a href="#top">Rahmi Vina Shafira</a><div><a href="#work">Work</a><a href="#playable">Playable</a><a href="#art">3D animation</a><a href="#artist">3D artist</a><a href="#art-2d">2D art</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a><a class="rbtn" href="media/Rahmi-Vina-Shafira-Resume.pdf" download>Resume ↓</a></div></nav>
-<div class="hero prahara" id="top"><video class="hero-bg" autoplay muted playsinline preload="auto" poster="media/hero_jungle_poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="media/hero_jungle_1.mp4" type="video/mp4"></video><video class="hero-bg fade" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video><div class="hero-inner"><header class="intro"><img src="media/rahmi.jpg" alt="Portrait of Rahmi Vina Shafira"><h1>Rahmi Vina Shafira</h1><p class="lede">I work on gameplay systems that make combat feel fair. Responsive combos, parry timing, boss AI and tuning tools are my thing. I work in Unity, Unreal, Godot and Blender depending on the project. Right now I am building <b>PRAHARA</b>, a 3D action RPG.</p><p class="where">Bandung, Indonesia (UTC+7) · Open to remote</p><div class="cta"><a class="rbtn" href="#prahara">PRAHARA case study ↓</a><a class="rbtn ghost" href="media/Rahmi-Vina-Shafira-Resume.pdf" download>Resume (PDF)</a></div></header></div></div>
+<div class="hero prahara" id="top"><video class="hero-bg" autoplay muted playsinline preload="auto" poster="media/hero_jungle_poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="media/hero_jungle_1.mp4" type="video/mp4"></video><video class="hero-bg fade" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video><div class="hero-inner"><header class="intro"><img src="media/me.png" alt="Portrait of Rahmi Vina Shafira"><h1>Rahmi Vina Shafira</h1><p class="lede">I work on gameplay systems that make combat feel fair. Responsive combos, parry timing, boss AI and tuning tools are my thing. I work in Unity, Unreal, Godot and Blender depending on the project. Right now I am building <b>PRAHARA</b>, a 3D action RPG.</p><p class="where">Bandung, Indonesia (UTC+7) · Open to remote</p><div class="cta"><a class="rbtn" href="#prahara">PRAHARA case study ↓</a><a class="rbtn ghost" href="media/Rahmi-Vina-Shafira-Resume.pdf" download>Resume (PDF)</a></div></header></div></div>
 <section id="work"><p class="kicker">Selected work</p><h2>Case studies</h2><p class="section-lede">Three projects where I owned the gameplay side or led the technical build. For each one I wrote down the problem, what I built, and what actually shipped.</p>
 <article class="case" id="prahara"><div class="case-head"><p class="kicker">01 · Unity / C# · In development</p><h3>PRAHARA</h3><p class="case-sub">A 3D action RPG built around readable, responsive melee combat.</p><dl class="facts"><div><dt>Role</dt><dd>Creator &amp; lead developer</dd></div><div><dt>Team</dt><dd>Small team, lead developer</dd></div><div><dt>Focus</dt><dd>Combat, boss AI, camera, tooling</dd></div><div><dt>Status</dt><dd>Playable combat slice, 2026</dd></div></dl></div><div class="case-main"><figure class="case-media"><video class="gameplay" poster="media/prahara-poster.jpg" controls muted loop playsinline autoplay preload="metadata" aria-label="PRAHARA gameplay"><source src="media/portal.mp4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>PRAHARA gameplay, 3D action RPG, in development.</figcaption></figure><div class="prose"><h4>The problem</h4><p>Action combat lives or dies in the details. A few frames of input delay, a missed cancel window, or a boss tell that reads badly turns a fight from fair to frustrating. PRAHARA is built around that constraint: the player's intent and the game's response have to stay in sync.</p><h4>What I built</h4><ul><li>A combo graph with input buffering and cancel rules, so attacks chain from queued input instead of frame perfect mashing.</li><li>Timed parry with explicit active frames, invulnerability windows and punish timing, tuned as data, not hardcoded per enemy.</li><li>Boss encounters driven by behaviour trees, with reusable nodes for phases, telegraphs and attack selection.</li><li>Hitbox and ragdoll feedback plus a combat camera that keeps both fighters readable.</li></ul><h4>Result</h4><p>The combat slice is playable end to end, approach, combo, dodge, parry, punish, and is the core of my portfolio. PRAHARA is in active development.</p></div></div></article>
 <article class="case" id="alientag"><div class="case-head"><p class="kicker">02 · VR / Unity · Shipped</p><h3>Alien Tag</h3><p class="case-sub">A free multiplayer VR tag game with built in mods and custom maps.</p><dl class="facts"><div><dt>Role</dt><dd>Unity developer, interaction, locomotion, optimization</dd></div><div><dt>Team</dt><dd>Multiplayer VR team</dd></div><div><dt>Platform</dt><dd>Meta Quest, SteamVR</dd></div><div><dt>Released</dt><dd>April 2024</dd></div></dl></div><div class="case-main"><figure class="case-media"><img src="media/alien-tag.jpg" alt="Alien Tag VR gameplay" loading="lazy"><figcaption>Alien Tag on Meta Quest and SteamVR.</figcaption></figure><div class="prose"><h4>The problem</h4><p>VR multiplayer tag sounds simple until comfort, latency and a standalone frame budget meet. Arm swinging locomotion has to feel natural, interactions have to read at arm's length, and the game has to hold frame rate on Quest.</p><h4>What I built</h4><ul><li>VR interaction and locomotion systems for a multiplayer title.</li><li>Performance profiling and optimization for standalone VR.</li></ul><p class="links"><a href="https://meta.com/experiences/24925312987067827" target="_blank" rel="noopener">Meta Quest ↗</a><a href="https://store.steampowered.com/app/2672170/Alien_Tag/" target="_blank" rel="noopener">SteamVR ↗</a><a href="https://alientagvr.com" target="_blank" rel="noopener">alientagvr.com ↗</a></p><h4>Result</h4><p>Shipped free on Meta Quest and SteamVR in April 2024, and still live with built in mods and custom maps.</p></div></div></article>
@@ -260,7 +289,13 @@ document.querySelectorAll('section[id],footer[id],.hero').forEach(s=>secObs.obse
 const toTopBtn=document.getElementById('toTop');
 addEventListener('scroll',()=>toTopBtn.classList.toggle('show',scrollY>600),{passive:true});
 toTopBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-document.querySelectorAll('section h2,.case,.also li,.collab,.upicollab,#t figure,#jungle figure,#catsea figure,.relicswipe figure,table tr,.ab>*,footer .mail').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%5)*60)+'ms'});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const pbv=document.querySelector('.pagebg video'),hbvs=document.querySelectorAll('.hero-bg');
+let ptick=false;
+const parallax=()=>{const y=scrollY;if(pbv)pbv.style.transform=`translate3d(0,${Math.min(y*.06,40)}px,0) scale(1.12)`;if(y<900)hbvs.forEach(v=>v.style.transform=`translate3d(0,${Math.min(y*.16,90)}px,0) scale(1.08)`);ptick=false};
+addEventListener('scroll',()=>{if(!ptick){ptick=true;requestAnimationFrame(parallax)}},{passive:true});parallax();
+}
+document.querySelectorAll('section h2,.case,.also li,.collab,.upicollab,#t figure,#jungle figure,#catsea figure,.relicswipe figure,table tr,.ab>*,footer .mail').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%5)*90)+'ms'});
 const rvObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}})},{threshold:0.12});
 document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
 addEventListener('scroll',()=>document.querySelector('nav').classList.toggle('scrolled',scrollY>10),{passive:true});
